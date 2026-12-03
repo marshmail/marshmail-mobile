@@ -25,6 +25,8 @@ export type NotificationsMock = {
   requestPermissionsAsync: jest.Mock;
   scheduleNotificationAsync: jest.Mock;
   dismissAllNotificationsAsync: jest.Mock;
+  dismissNotificationAsync: jest.Mock;
+  setNotificationCategoryAsync: jest.Mock;
   registerTaskAsync: jest.Mock;
 };
 
@@ -76,6 +78,22 @@ export function device(over: Record<string, unknown> = {}) {
     lastUsedAt: "2026-11-25T10:00:00Z",
     lastError: null,
     ...over,
+  };
+}
+
+/**
+ * A press on a button of a notification the app presented (`mail-<messageId>`), as the response
+ * listener gets it, or (`raw`) as the background task gets it: the data as a JSON string.
+ */
+export function press(
+  data: Record<string, unknown>,
+  actionIdentifier: string,
+  { raw = false, date = 1764151200000 }: { raw?: boolean; date?: number } = {},
+) {
+  const content = raw ? { title: "Jan", dataString: JSON.stringify(data) } : { title: "Jan", data };
+  return {
+    actionIdentifier,
+    notification: { date, request: { identifier: `mail-${String(data.messageId)}`, content } },
   };
 }
 

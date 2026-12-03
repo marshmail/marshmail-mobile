@@ -7,6 +7,7 @@ export const MAX_NOTIFIED_MESSAGES = 5;
  * `data` of a new-mail push (version 1): `{v: 1, type: "mail", accountId, threadId, count}`, and
  * from server 0.11.0 `messageIds` (newest first) when the burst has at most five messages.
  * `messageIds` is null when the push names no messages (an older server, or a larger burst).
+ * A notification the app presented for one message carries the same fields and `messageId`.
  */
 export type MailPush = {
   accountId: string;
@@ -15,13 +16,26 @@ export type MailPush = {
   messageIds: string[] | null;
 };
 
+const isMessageId = (id: unknown): id is string =>
+  typeof id === "string" && /^m_[0-9a-z]+$/.test(id);
+
 /** The ids of `messageIds` when they are a usable list of the whole burst; null otherwise. */
 function messageIdsOf(value: unknown, count: number): string[] | null {
   if (!Array.isArray(value) || value.length === 0 || value.length > MAX_NOTIFIED_MESSAGES) {
     return null;
   }
-  if (!value.every((id) => typeof id === "string" && /^m_[0-9a-z]+$/.test(id))) return null;
+  if (!value.every(isMessageId)) return null;
   return value.length === count ? (value as string[]) : null;
+}
+
+/**
+ * The message a one-message notification announces: `messageId` of the data present.ts gives it
+ * (its buttons act on that message). Null for the generic notification and anything else.
+ */
+export function notifiedMessageId(data: unknown): string | null {
+  if (typeof data !== "object" || data === null) return null;
+  const id = (data as Record<string, unknown>).messageId;
+  return isMessageId(id) ? id : null;
 }
 
 /** The mail push in a notification's data; null for another type or version, or a bad payload. */

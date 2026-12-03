@@ -456,6 +456,9 @@ export const en = {
   // placeholder of a message without a From name or address
   pushNewMessages: (n: number) => (n === 1 ? "New message" : `${n} new messages`),
   pushUnknownSender: "(unknown sender)",
+  // the buttons of a one-message notification, as in the Gmail app
+  pushMarkRead: "Mark as read",
+  pushReply: "Reply",
   localSettingsNote:
     "These settings apply only to this device. Settings shared by all your devices come with a newer server version.",
   generalSectionDisplay: "Display",

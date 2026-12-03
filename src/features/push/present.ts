@@ -8,7 +8,7 @@ import type { Account, MessageSummary } from "../../api/types";
 import { setLocale, t } from "../../lib/i18n";
 import { restoreAuth, useAuth } from "../../state/auth";
 import { useUi } from "../../state/ui";
-import { MAIL_CHANNEL } from "./config";
+import { MAIL_CATEGORY, MAIL_CHANNEL, MARK_READ_ACTION, REPLY_ACTION } from "./config";
 import { parseMailPush, type MailPush } from "./route";
 
 /**
@@ -45,14 +45,39 @@ export type MailNotification = {
   content: Notifications.NotificationContentInput;
 };
 
-/** The data a tap reads (route.ts): the thread of one message, or the Inbox of a burst. */
-const tapData = (accountId: string, threadId: string | null, count: number) => ({
+/**
+ * The data a tap reads (route.ts): the thread of one message, or the Inbox of a burst; the
+ * buttons of a one-message notification also read its `messageId` (actions.ts).
+ */
+const tapData = (
+  accountId: string,
+  threadId: string | null,
+  count: number,
+  messageId?: string,
+) => ({
   v: 1,
   type: "mail",
   accountId,
   threadId,
   count,
+  ...(messageId && { messageId }),
 });
+
+/**
+ * Defines (or relabels) the category of one-message notifications, in the language of this run:
+ * "Mark as read" without opening the app, "Reply" opening it (actions.ts handles both). Android
+ * keeps categories, so this only has to run before such a notification is presented.
+ */
+export async function ensureMailCategory(): Promise<void> {
+  await Notifications.setNotificationCategoryAsync(MAIL_CATEGORY, [
+    {
+      identifier: MARK_READ_ACTION,
+      buttonTitle: t.pushMarkRead,
+      options: { opensAppToForeground: false },
+    },
+    { identifier: REPLY_ACTION, buttonTitle: t.pushReply, options: { opensAppToForeground: true } },
+  ]);
+}
 
 /** The account's address as sub-text, only when the user has more than one account. */
 function subtitleOf(accountId: string, accounts: readonly Account[] | null): string | undefined {
@@ -85,6 +110,7 @@ export function genericNotification(
  * One notification per message, Gmail style: the sender as the title, the subject and the
  * snippet as the text (Android shows the subject collapsed and both expanded), the account as
  * sub-text with several accounts; grouped per account. Oldest first, so the newest ends on top.
+ * Each has the buttons "Mark as read" and "Reply" (MAIL_CATEGORY); the generic one has none.
  */
 export function messageNotifications(
   messages: readonly MessageSummary[],
@@ -104,7 +130,8 @@ export function messageNotifications(
             t.pushUnknownSender,
           body: snippet ? `${subject}\n${snippet}` : subject,
           subtitle: subtitleOf(m.accountId, accounts),
-          data: tapData(m.accountId, m.threadId, 1),
+          data: tapData(m.accountId, m.threadId, 1, m.id),
+          categoryIdentifier: MAIL_CATEGORY,
           threadIdentifier: `mail-${m.accountId}`,
           priority: AndroidNotificationPriority.HIGH,
         },
@@ -113,7 +140,7 @@ export function messageNotifications(
 }
 
 /** Runs `work` with a signal that aborts after `ms`; rejects at that time at the latest. */
-function withTimeout<T>(work: (signal: AbortSignal) => Promise<T>, ms: number): Promise<T> {
+export function withTimeout<T>(work: (signal: AbortSignal) => Promise<T>, ms: number): Promise<T> {
   const controller = new AbortController();
   return new Promise<T>((resolve, reject) => {
     const timer = setTimeout(() => {
@@ -149,7 +176,7 @@ async function fetchNotifications(
 }
 
 /** Signed in on this device; reads the stored session in a process the push just started. */
-async function signedIn(): Promise<boolean> {
+export async function signedIn(): Promise<boolean> {
   if (useAuth.getState().status === "loading") await restoreAuth();
   return useAuth.getState().status === "signedIn";
 }
@@ -176,6 +203,12 @@ export async function presentMailPush(push: MailPush, timeoutMs = FETCH_TIMEOUT_
   } catch {
     list = [genericNotification(push)];
   }
+  if (list.some((n) => n.content.categoryIdentifier)) {
+    // Without the category the notification is still shown, only without buttons.
+    await ensureMailCategory().catch((err: unknown) =>
+      console.warn("Notification buttons not defined", err),
+    );
+  }
   for (const [i, n] of list.entries()) {
     await Notifications.scheduleNotificationAsync({
       identifier: n.identifier,
@@ -189,6 +222,7 @@ export async function presentMailPush(push: MailPush, timeoutMs = FETCH_TIMEOUT_
  * The payload of the background notification task (Android: the FCM message as
  * RemoteMessageSerializer gives it). Only a data message is ours to present: a titled push (a
  * server before 0.11.0) is shown by the system, and in the foreground nothing is shown at all.
+ * A press on a notification button reaches the same task; background.ts hands it to actions.ts.
  */
 export async function handleRemotePush(payload: unknown): Promise<void> {
   if (typeof payload !== "object" || payload === null || "actionIdentifier" in payload) return;

@@ -313,10 +313,39 @@ app runs in Expo Go.
   the token again (idempotent; this also brings back a device the server deleted after Expo
   reported its token as invalid, which `GET /devices/current` answers with 404); a rotated token is
   registered at once. A permission taken away in the system settings switches push off.
+- **Notifications like Gmail's** (server 0.11.0, `notificationContent` in `src/lib/features.ts`):
+  the app registers with `dataOnly: true`, so the push has no title and the system shows nothing
+  by itself. expo-notifications runs the background task of `src/features/push/background.ts`
+  (`expo-task-manager`; defined in the entry `index.ts`, so it also runs when the push starts a
+  killed app without a screen). The task (`present.ts`) asks the user's own server for the
+  messages the push names (`GET /messages?ids=`, bearer token from the secure store, at most 4 s)
+  and presents one notification per message: the sender as the title, the subject and the snippet
+  as the text (Android shows the subject collapsed and both lines expanded), the account's address
+  as sub-text when there are several accounts, grouped per account, only the first one of a push
+  with sound. A burst of more than five messages is one "N new messages" for the account. When the
+  server cannot be reached in time (offline, unreachable, timeout, session ended) the app shows the
+  generic "Nowa wiadomość" / "N nowych wiadomości" instead; signed out it shows nothing. Mail text
+  is shown as plain text (control and bidi characters removed, cut with "…"); a missing sender or
+  subject gets a placeholder. With an older server (or a build without the task) the device
+  registers without `dataOnly` and gets the titled push the system shows, as before.
 - In the foreground no notification is shown (the event stream refreshes the lists). A tap opens
   the thread (`count` 1, as each per-message notification is) or the Inbox of the account
   (`count` > 1), also when the tap started the app; another payload, or an account the user no
   longer has, opens the app as usual.
+- **Buttons, as in Gmail** (`src/features/push/actions.ts`): each per-message notification has
+  "Oznacz jako przeczytane" / "Mark as read" and "Odpowiedz" / "Reply" (category `mail_message`,
+  labelled in the app's language when the notification is presented); the generic "N new
+  messages" has none. "Mark as read" does not open the app: it sends `POST /messages/modify`
+  `-UNREAD` for that message (not its thread: other new messages keep their own notifications)
+  and removes the notification once the server accepted it. expo-notifications runs the
+  background task for a button pressed while the app is not in the foreground (also when its
+  process was killed), and only the response listener for a press in the foreground; the app
+  performs it on exactly one of these paths and never from a replayed last response. When the
+  request fails (offline, unreachable, timeout, session ended) the notification stays, so the
+  same button can be pressed again; signed out nothing is sent. "Reply" opens the app on the
+  thread with the reply composer on top (`openReply`,
+  `POST /drafts {replyToMessageId, mode: "reply"}`), also from a cold start after sign-in, and
+  removes the notification.
 - Signing out forgets the choice (the server deletes the device with the session), so signing in
   again, perhaps to another server, registers nothing until the user switches push on; it also
   removes the app's notifications from the tray.
@@ -380,21 +409,6 @@ name>}` ([ADR 0007](https://github.com/silopost/silo/blob/main/docs/adr/0007-bea
   ignored.
 - Sign-out: `DELETE /session`, and on an error other than 401 (for example offline) locally anyway
   (the session can be revoked from another device). Sign out everywhere: `DELETE /sessions/{id}`
-- **Notifications like Gmail's** (server 0.11.0, `notificationContent` in `src/lib/features.ts`):
-  the app registers with `dataOnly: true`, so the push has no title and the system shows nothing
-  by itself. expo-notifications runs the background task of `src/features/push/background.ts`
-  (`expo-task-manager`; defined in the entry `index.ts`, so it also runs when the push starts a
-  killed app without a screen). The task (`present.ts`) asks the user's own server for the
-  messages the push names (`GET /messages?ids=`, bearer token from the secure store, at most 4 s)
-  and presents one notification per message: the sender as the title, the subject and the snippet
-  as the text (Android shows the subject collapsed and both lines expanded), the account's address
-  as sub-text when there are several accounts, grouped per account, only the first one of a push
-  with sound. A burst of more than five messages is one "N new messages" for the account. When the
-  server cannot be reached in time (offline, unreachable, timeout, session ended) the app shows the
-  generic "Nowa wiadomość" / "N nowych wiadomości" instead; signed out it shows nothing. Mail text
-  is shown as plain text (control and bidi characters removed, cut with "…"); a missing sender or
-  subject gets a placeholder. With an older server (or a build without the task) the device
-  registers without `dataOnly` and gets the titled push the system shows, as before.
   for every other session from `GET /sessions` (404 = already expired), then `DELETE /session`; if
   one could not be revoked, the device stays signed in and shows an error.
 - Errors: `ApiError` (`src/api/errors.ts`) with `status`, `code` (the stable field to branch on),

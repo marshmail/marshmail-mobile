@@ -1,10 +1,12 @@
 import { act, screen, waitFor } from "expo-router/testing-library";
 import { router } from "expo-router";
 import { http, HttpResponse } from "msw";
+import { AppState } from "react-native";
 import { logout } from "../../api/auth";
 import { defaultPush, usePush } from "../../state/push";
 import {
   account,
+  draft,
   labels,
   message,
   sessionBody,
@@ -12,8 +14,9 @@ import {
   threadDetail,
   threadPage,
 } from "../../test/fixtures";
-import { device, notifications, servePushMeta, setPushBuild, tap } from "../../test/push";
+import { device, notifications, press, servePushMeta, setPushBuild, tap } from "../../test/push";
 import { renderApp, signIn } from "../../test/router";
+import { resetClaimsForTests } from "./actions";
 import { resetDeviceTokenForTests } from "./register";
 import { API, server, setupMsw } from "../../test/server";
 import { resetAuth, secureStore } from "../../test/utils";
@@ -242,6 +245,130 @@ describe("tapping a notification", () => {
     const app = await renderApp("/settings");
 
     await waitFor(() => expect(app.getPathname()).toBe("/login"));
+    expect(notifications().__state.lastResponse).toBeNull();
+  });
+});
+
+describe("the buttons of a notification", () => {
+  /** The data present.ts gives a one-message notification. */
+  const one = {
+    v: 1,
+    type: "mail",
+    accountId: "acc_2",
+    threadId: "t_1",
+    count: 1,
+    messageId: "m_1",
+  };
+  let drafts: unknown[];
+  let modified: unknown[];
+
+  /** Runs `body` with AppState.currentState as given (a jest mock; a string on a device). */
+  async function inAppState(state: string, body: () => Promise<void>) {
+    const before = Object.getOwnPropertyDescriptor(AppState, "currentState");
+    Object.defineProperty(AppState, "currentState", { value: state, configurable: true });
+    try {
+      await body();
+    } finally {
+      if (before) Object.defineProperty(AppState, "currentState", before);
+    }
+  }
+
+  beforeEach(() => {
+    resetClaimsForTests();
+    drafts = [];
+    modified = [];
+    server.use(
+      http.post(`${API}/drafts`, async ({ request }) => {
+        drafts.push(await request.json());
+        return HttpResponse.json(
+          draft({ id: "d_5", accountId: "acc_2", threadId: "t_1", inReplyToMessageId: "m_1" }),
+          { status: 201 },
+        );
+      }),
+      http.post(`${API}/messages/modify`, async ({ request }) => {
+        modified.push(await request.json());
+        return HttpResponse.json({ threads: [] });
+      }),
+    );
+  });
+
+  it("Reply opens the reply composer over the thread and removes the notification", async () => {
+    const app = await renderApp("/settings");
+    await screen.findByTestId("settings-general");
+
+    await act(async () => notifications().__emitResponse(press(one, "reply")));
+
+    await waitFor(() => expect(app.getPathname()).toBe("/compose"));
+    expect(app.getSearchParams()).toMatchObject({ draftId: "d_5" });
+    expect(drafts).toEqual([{ replyToMessageId: "m_1", mode: "reply" }]);
+    expect(notifications().__calls).toContain("dismiss:mail-m_1");
+    expect(modified).toEqual([]);
+    // Back from compose: the thread of the message.
+    await act(async () => router.back());
+    await waitFor(() => expect(app.getPathname()).toBe("/u/1/inbox/t_1"));
+  });
+
+  it("Reply that started the app opens the composer after the start-up redirect", async () => {
+    notifications().__state.lastResponse = press(one, "reply");
+    const app = await renderApp("/");
+
+    await waitFor(() => expect(app.getPathname()).toBe("/compose"));
+    expect(app.getSearchParams()).toMatchObject({ draftId: "d_5" });
+    expect(drafts).toHaveLength(1);
+    expect(notifications().__state.lastResponse).toBeNull();
+    await act(async () => router.back());
+    await waitFor(() => expect(app.getPathname()).toBe("/u/1/inbox/t_1"));
+  });
+
+  it("Reply delivered twice (listener and last response) creates one draft", async () => {
+    const response = press(one, "reply");
+    notifications().__state.lastResponse = response;
+    const app = await renderApp("/settings");
+    await act(async () => notifications().__emitResponse(response));
+
+    await waitFor(() => expect(app.getPathname()).toBe("/compose"));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(drafts).toHaveLength(1);
+  });
+
+  it("Reply waits for sign-in and opens nothing after sign-out", async () => {
+    notifications().__state.lastResponse = press(one, "reply");
+    resetAuth();
+    secureStore().clear();
+    const app = await renderApp("/");
+
+    await waitFor(() => expect(app.getPathname()).toBe("/login"));
+    expect(drafts).toEqual([]);
+    expect(notifications().__state.lastResponse).toBeNull();
+  });
+
+  it("Mark as read pressed with the app in the foreground is performed here, without navigating", async () => {
+    const app = await renderApp("/settings");
+    await screen.findByTestId("settings-general");
+
+    await inAppState("active", async () => {
+      await act(async () => notifications().__emitResponse(press(one, "mark_read")));
+      await waitFor(() => expect(notifications().__calls).toContain("dismiss:mail-m_1"));
+    });
+
+    expect(modified).toEqual([{ ids: ["m_1"], addLabelIds: [], removeLabelIds: ["UNREAD"] }]);
+    expect(app.getPathname()).toBe("/settings");
+    expect(drafts).toEqual([]);
+  });
+
+  it("Mark as read is left to the background task otherwise, and never replayed", async () => {
+    notifications().__state.lastResponse = press(one, "mark_read", { date: 1 });
+    const app = await renderApp("/settings");
+    await screen.findByTestId("settings-general");
+
+    await inAppState("background", async () => {
+      await act(async () => notifications().__emitResponse(press(one, "mark_read")));
+    });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(modified).toEqual([]);
+    expect(notifications().__calls).not.toContain("dismiss:mail-m_1");
+    expect(app.getPathname()).toBe("/settings");
     expect(notifications().__state.lastResponse).toBeNull();
   });
 });

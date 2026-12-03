@@ -5,6 +5,15 @@ import { hasServerPush, type MetaMaybePush } from "../../lib/features";
 /** The Android channel of new-mail notifications (the server names it in every push). */
 export const MAIL_CHANNEL = "mail";
 
+/**
+ * The notification category of a one-message notification and its buttons (present.ts,
+ * actions.ts): "Mark as read" runs without opening the app, "Reply" opens the reply composer.
+ * expo-notifications advises against ":" and "-" in a category id.
+ */
+export const MAIL_CATEGORY = "mail_message";
+export const MARK_READ_ACTION = "mark_read";
+export const REPLY_ACTION = "reply";
+
 /** What this build knows about push (app.config.js → `extra`). */
 export type PushBuild = {
   /** The Expo project push tokens are issued for (SILO_EAS_PROJECT_ID). */

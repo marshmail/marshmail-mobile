@@ -16,9 +16,14 @@ let creating = false;
 /**
  * POST /drafts and the compose screen for the new draft (port of silo-web's openReply). The
  * server prefills recipients, subject and quote of a reply or forward (plan 2.6). A second tap
- * while the first draft is being created does nothing.
+ * while the first draft is being created does nothing. `navigate` opens the compose screen
+ * (the "Reply" button of a notification passes one that waits for the start-up redirect).
  */
-export async function createDraft(qc: QueryClient, body: CreateDraftBody): Promise<void> {
+export async function createDraft(
+  qc: QueryClient,
+  body: CreateDraftBody,
+  navigate: (href: string) => void = (href) => router.push(href),
+): Promise<void> {
   if (creating) return;
   creating = true;
   try {
@@ -27,7 +32,7 @@ export async function createDraft(qc: QueryClient, body: CreateDraftBody): Promi
     openLoaded(qc, draft, { created: true });
     void qc.invalidateQueries({ queryKey: keys.threadsAll(draft.accountId) });
     void qc.invalidateQueries({ queryKey: keys.thread(draft.threadId) });
-    router.push(composeHref(draft.id));
+    navigate(composeHref(draft.id));
     // Server 0.4.0: what the prefill could not carry over (a forward without some attachments,
     // a quote made of the snippet).
     const warnings = (draft.warnings ?? []).map((w) => t.draftWarnings[w]).filter(Boolean);
@@ -40,8 +45,12 @@ export async function createDraft(qc: QueryClient, body: CreateDraftBody): Promi
 }
 
 /** Reply, reply all or forward a message. */
-export const openReply = (qc: QueryClient, messageId: string, mode: DraftMode) =>
-  createDraft(qc, { replyToMessageId: messageId, mode });
+export const openReply = (
+  qc: QueryClient,
+  messageId: string,
+  mode: DraftMode,
+  navigate?: (href: string) => void,
+) => createDraft(qc, { replyToMessageId: messageId, mode }, navigate);
 
 /** Replies go to the last message that is not a draft or a message waiting to be sent. */
 export function replyTarget(messages: Message[]): Message | undefined {

@@ -34,6 +34,24 @@ function patchDetail(d: ThreadDetail, input: MessageModifyInput): ThreadDetail {
 }
 
 /**
+ * POST /messages/modify and the server's threads over the lists, without an optimistic change or
+ * a snackbar; rejects when the request fails (the notification's "Mark as read" must know).
+ */
+export async function sendMessageModify(
+  qc: QueryClient,
+  input: MessageModifyInput,
+  signal?: AbortSignal,
+): Promise<void> {
+  const res = await call(
+    api().POST("/messages/modify", {
+      body: { ids: input.ids, addLabelIds: input.add ?? [], removeLabelIds: input.remove ?? [] },
+      signal,
+    }),
+  );
+  mergeServerThreads(qc, input.accountId, res.threads ?? []);
+}
+
+/**
  * POST /messages/modify for messages of an open thread (the star of a message, "unread from
  * here"): optimistic on the open thread, then the server's threads over the lists. Per-message
  * changes have no snackbar and no "Cofnij", as in the Gmail app.
@@ -43,12 +61,7 @@ export async function modifyMessages(qc: QueryClient, input: MessageModifyInput)
   const before = qc.getQueryData<ThreadDetail>(key);
   if (before) qc.setQueryData<ThreadDetail>(key, patchDetail(before, input));
   try {
-    const res = await call(
-      api().POST("/messages/modify", {
-        body: { ids: input.ids, addLabelIds: input.add ?? [], removeLabelIds: input.remove ?? [] },
-      }),
-    );
-    mergeServerThreads(qc, input.accountId, res.threads ?? []);
+    await sendMessageModify(qc, input);
   } catch {
     if (before) qc.setQueryData(key, before);
     toast(t.genericError);

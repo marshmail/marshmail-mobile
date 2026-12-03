@@ -1,4 +1,4 @@
-import { mailPushHref, parseMailPush } from "./route";
+import { mailPushHref, notifiedMessageId, parseMailPush } from "./route";
 
 const accounts = [
   { id: "acc_1", position: 0 },
@@ -33,6 +33,17 @@ describe("parseMailPush", () => {
     expect(parseMailPush({ v: 1, type: "mail", threadId: "t_1", count: 1 })).toBeNull();
     expect(parseMailPush(null)).toBeNull();
     expect(parseMailPush("mail")).toBeNull();
+  });
+});
+
+describe("notifiedMessageId", () => {
+  it("reads the message of a one-message notification, nothing else", () => {
+    const data = { v: 1, type: "mail", accountId: "acc_2", threadId: "t_9", count: 1 };
+    expect(notifiedMessageId({ ...data, messageId: "m_7" })).toBe("m_7");
+    expect(notifiedMessageId(data)).toBeNull();
+    expect(notifiedMessageId({ ...data, messageId: "m_7/../x" })).toBeNull();
+    expect(notifiedMessageId({ ...data, messageId: 7 })).toBeNull();
+    expect(notifiedMessageId(null)).toBeNull();
   });
 });
 

@@ -94,6 +94,13 @@ jest.mock("expo-notifications", () => {
     dismissAllNotificationsAsync: jest.fn(async () => {
       calls.push("dismissAll");
     }),
+    dismissNotificationAsync: jest.fn(async (identifier: string) => {
+      calls.push(`dismiss:${identifier}`);
+    }),
+    setNotificationCategoryAsync: jest.fn(async (identifier: string, actions: unknown[]) => {
+      calls.push(`category:${identifier}`);
+      return { identifier, actions, options: {} };
+    }),
     registerTaskAsync: jest.fn(async () => null),
   };
   return {

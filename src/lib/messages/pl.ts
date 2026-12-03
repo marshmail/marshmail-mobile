@@ -453,6 +453,8 @@ export const pl: Messages = {
       ? "Nowa wiadomość"
       : `${num(n)} ${p3(n, "nowa wiadomość", "nowe wiadomości", "nowych wiadomości")}`,
   pushUnknownSender: "(nieznany nadawca)",
+  pushMarkRead: "Oznacz jako przeczytane",
+  pushReply: "Odpowiedz",
   localSettingsNote:
     "Te ustawienia dotyczą tylko tego urządzenia. Ustawienia wspólne dla wszystkich urządzeń pojawią się z nową wersją serwera.",
   generalSectionDisplay: "Wyświetlanie",

@@ -11,7 +11,7 @@ import { API, server, setupMsw } from "../../test/server";
 import { resetAuth, secureStore } from "../../test/utils";
 import { MAIL_PUSH_TASK } from "./background";
 import { handleRemotePush, plainText, presentMailPush } from "./present";
-import { mailPushHref, parseMailPush, type MailPush } from "./route";
+import { mailPushHref, notifiedMessageId, parseMailPush, type MailPush } from "./route";
 
 setupMsw();
 
@@ -80,7 +80,15 @@ describe("presentMailPush", () => {
           title: "Jan Kowalski",
           body: "Spotkanie\nCzy pasuje jutro o 10?",
           subtitle: "praca@example.com",
-          data: { v: 1, type: "mail", accountId: "acc_2", threadId: "t_1", count: 1 },
+          data: {
+            v: 1,
+            type: "mail",
+            accountId: "acc_2",
+            threadId: "t_1",
+            count: 1,
+            messageId: "m_1",
+          },
+          categoryIdentifier: "mail_message",
           threadIdentifier: "mail-acc_2",
           priority: "high",
           sound: "default",
@@ -92,13 +100,50 @@ describe("presentMailPush", () => {
         content: expect.objectContaining({
           title: "Jan Kowalski",
           body: "Spotkanie",
+          categoryIdentifier: "mail_message",
           sound: false,
         }),
       }),
     ]);
-    // A tap opens the thread of that message.
+    // A tap opens the thread of that message; its buttons act on that message.
     const data = parseMailPush(presented()[1]?.content.data);
     expect(data && mailPushHref(data, [account, work])).toBe("/u/1/inbox/t_2");
+    expect(notifiedMessageId(presented()[1]?.content.data)).toBe("m_2");
+  });
+
+  it("defines the buttons before the first message is presented, in the user's language", async () => {
+    serve([summary()]);
+
+    await presentMailPush(push());
+
+    expect(notifications().__calls).toEqual(["category:mail_message", "present:mail-m_1"]);
+    expect(notifications().setNotificationCategoryAsync).toHaveBeenCalledWith("mail_message", [
+      {
+        identifier: "mark_read",
+        buttonTitle: "Oznacz jako przeczytane",
+        options: { opensAppToForeground: false },
+      },
+      { identifier: "reply", buttonTitle: "Odpowiedz", options: { opensAppToForeground: true } },
+    ]);
+
+    setLocale("en");
+    await presentMailPush(push());
+    expect(
+      notifications().setNotificationCategoryAsync.mock.calls[1]?.[1].map(
+        (a: { buttonTitle: string }) => a.buttonTitle,
+      ),
+    ).toEqual(["Mark as read", "Reply"]);
+  });
+
+  it("still presents the message when the buttons cannot be defined", async () => {
+    serve([summary()]);
+    notifications().setNotificationCategoryAsync.mockRejectedValueOnce(new Error("no module"));
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => undefined);
+
+    await presentMailPush(push());
+
+    expect(presented().map((n) => n.identifier)).toEqual(["mail-m_1"]);
+    warn.mockRestore();
   });
 
   it("leaves out the sub-text with one account and puts placeholders for empty fields", async () => {
@@ -140,6 +185,8 @@ describe("presentMailPush", () => {
     await presentMailPush(push({ count: 9, messageIds: null, threadId: "t_9" }));
 
     expect(asked).toEqual([]);
+    // No message to act on: no buttons (the exact content below has no categoryIdentifier).
+    expect(notifications().setNotificationCategoryAsync).not.toHaveBeenCalled();
     expect(presented()).toEqual([
       {
         identifier: "mail-acc_2",
@@ -192,6 +239,8 @@ describe("presentMailPush", () => {
       }),
     ]);
     expect(JSON.stringify(presented())).not.toContain("Spotkanie");
+    expect(presented()[0]?.content.categoryIdentifier).toBeUndefined();
+    expect(notifiedMessageId(presented()[0]?.content.data)).toBeNull();
   });
 
   it("shows the generic notification when the server takes too long", async () => {
