@@ -1,0 +1,1 @@
+Pierwsze wydanie Silopost na Androida: wątki, etykiety i kilka kont, pisanie wiadomości z załącznikami, cofanie wysłania, wysyłanie o wybranej porze, odkładanie wątków, wyszukiwanie, filtry i opcjonalne powiadomienia o nowej poczcie. Wymaga własnego serwera Silopost dostępnego przez HTTPS.

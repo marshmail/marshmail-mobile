@@ -1,0 +1,1 @@
+First release of Silopost for Android: conversations, labels and several accounts, compose with attachments, undo send, scheduled send, snooze, search, filters and optional new-mail notifications. Requires your own Silopost server reachable over HTTPS.

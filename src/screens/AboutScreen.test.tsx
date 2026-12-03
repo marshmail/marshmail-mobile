@@ -60,6 +60,15 @@ describe("about", () => {
     await waitFor(() => expect(app.getPathname()).toBe("/settings/sessions"));
   });
 
+  it("opens the privacy policy", async () => {
+    await renderApp("/settings/about");
+
+    await fireEvent.press(await screen.findByTestId("about-privacy"));
+    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
+      "https://github.com/silopost/silo-mobile/blob/main/PRIVACY.md",
+    );
+  });
+
   it("signs out", async () => {
     server.use(http.delete(`${API}/session`, () => new HttpResponse(null, { status: 204 })));
     await renderApp("/settings/about");

@@ -644,6 +644,8 @@ export const pl: Messages = {
   attachmentLimit: "Limit załączników",
   license: "Licencja",
   licenseValue: "AGPL-3.0 · kod źródłowy",
+  privacyPolicy: "Polityka prywatności",
+  privacyPolicyValue: "Co aplikacja wysyła i dokąd",
   sessionsAndDevices: "Sesje i urządzenia",
   signOutEverywhere: "Wyloguj wszędzie",
   signOutEverywhereTitle: "Wylogować wszystkie urządzenia?",

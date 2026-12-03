@@ -15,6 +15,9 @@ import { useAuth } from "../state/auth";
 /** Source of this app (AGPL-3.0: users of the app may get its source). */
 export const SOURCE_URL = "https://github.com/silopost/silo-mobile";
 
+/** Privacy policy of this app (also linked from the Google Play listing). */
+export const PRIVACY_URL = "https://github.com/silopost/silo-mobile/blob/main/PRIVACY.md";
+
 /**
  * "O aplikacji": the versions of the app, of the API contract it was built against and of the
  * server (GET /meta), the license with the source, sessions and devices, sign-out.
@@ -53,6 +56,14 @@ export function AboutScreen() {
         role="link"
         testID="about-license"
         onPress={() => void WebBrowser.openBrowserAsync(SOURCE_URL).catch(() => undefined)}
+      />
+      <SettingsItem
+        title={t.privacyPolicy}
+        description={t.privacyPolicyValue}
+        icon="shield-lock-outline"
+        role="link"
+        testID="about-privacy"
+        onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_URL).catch(() => undefined)}
       />
       <Divider />
 

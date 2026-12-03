@@ -1,0 +1,26 @@
+Silopost is the Android app for Silopost, an open-source mail system that you run on your own server. It brings the familiar conversation-style inbox to the mailboxes you connect to that server: IMAP and SMTP accounts from any provider, side by side.
+
+Important: you need your own Silopost server
+This app is only a client. It does nothing without a running Silopost server that you or your organisation host. How to set one up: https://github.com/silopost/silo
+On the sign-in screen you enter the address of your server and the address and password of your mailbox. The server must be reachable over HTTPS.
+
+What you can do
+• Read mail as conversations, with labels, folders and several accounts with an account switcher
+• Swipe to archive or delete, select several conversations at once and undo most actions
+• Write formatted messages with attachments and inline images; drafts are shared with the Silopost web app
+• Undo send, schedule a message for later and snooze conversations
+• Search with suggestions, recent searches and filter chips
+• Manage filters, labels, your signature and the devices signed in to your account
+• Get notified about new mail in your Inbox, if you switch it on
+• Light and dark theme, English and Polish
+
+Some features need a recent version of the server; the app hides what your server does not offer.
+
+Privacy
+• Your mail travels only between the app and the server you choose. The publisher of the app runs no server that receives your mail, and the app contains no ads, analytics or crash reporting.
+• Remote images in messages stay blocked until you choose to show them.
+• Notifications show the sender, subject and first words of new mail, which the app fetches from your own server. What travels through the push services contains no sender, subject or text, only the identifiers of the account and the messages. It is delivered from your server through the Expo push service and Google Firebase Cloud Messaging and needs Google Play services.
+• Privacy policy: https://github.com/silopost/silo-mobile/blob/main/PRIVACY.md
+
+Open source
+Silopost is open-source software licensed under the GNU Affero General Public License v3.0. Source code, documentation and issue tracker: https://github.com/silopost/silo-mobile

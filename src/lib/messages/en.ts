@@ -646,6 +646,8 @@ export const en = {
   attachmentLimit: "Attachment limit",
   license: "License",
   licenseValue: "AGPL-3.0 · source code",
+  privacyPolicy: "Privacy policy",
+  privacyPolicyValue: "What the app sends and where",
   sessionsAndDevices: "Sessions and devices",
   signOutEverywhere: "Sign out everywhere",
   signOutEverywhereTitle: "Sign out all devices?",
