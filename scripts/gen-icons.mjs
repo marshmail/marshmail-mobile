@@ -1,15 +1,15 @@
 // Rasterises the brand icon assets/icon.svg (a copy of silo-web/public/icons/icon.svg, the
-// source of truth: keep the two identical) into the Expo icon PNGs referenced by app.config.js
+// source of truth: keep the two identical; the original artwork is silo/docs/brand-icon.svg) into the Expo icon PNGs referenced by app.config.js
 // and the Google Play graphics of the store listing (fastlane/metadata/android/en-US/images).
 // Uses @resvg/resvg-js (devDependency, prebuilt renderer) and writes PNGs with node:zlib, so
 // icon.png can be saved without an alpha channel (App Store rule). Run `npm run gen:icons`
 // after changing icon.svg; the output is committed.
-//   icon.png                     1024, opaque white background, icon at 80 %
-//   android-icon-foreground.png  1024, transparent, icon at 52 %: its farthest point stays in the 66 dp safe circle
+//   icon.png                     1024, opaque white background, icon at 84 %
+//   android-icon-foreground.png  1024, transparent, icon at 62 %: its farthest point stays in the 66 dp safe circle
 //   android-icon-monochrome.png  1024, transparent, the same shapes in plain white
 //   favicon.png                  48, transparent (web)
 //   splash-icon.png              1024, transparent, icon at full size
-//   images/icon.png              512, Play store icon: 32-bit, opaque white, icon at 75 % (Play rounds the corners)
+//   images/icon.png              512, Play store icon: 32-bit, opaque white, icon at 80 % (Play rounds the corners)
 //   images/featureGraphic.png    1024 x 500, 24-bit (no alpha): icon, the wordmark and a tagline
 // The adaptive icon background is the plain colour adaptiveIcon.backgroundColor (#FFFFFF).
 // The feature graphic's text uses the first installed font of FONT (the brand font Nunito, as in
@@ -94,9 +94,9 @@ const write = (name, size, ...args) => {
   const [svg, scale, bg, alpha] = args;
   writeFileSync(resolve(dir, name), png(size, size, render(svg, size, scale, bg), alpha));
 };
-write("icon.png", 1024, icon, 0.8, "#ffffff", false);
-write("android-icon-foreground.png", 1024, icon, 0.52);
-write("android-icon-monochrome.png", 1024, mono, 0.52);
+write("icon.png", 1024, icon, 0.84, "#ffffff", false);
+write("android-icon-foreground.png", 1024, icon, 0.62);
+write("android-icon-monochrome.png", 1024, mono, 0.62);
 write("favicon.png", 48, icon, 1);
 write("splash-icon.png", 1024, icon, 1);
 console.log(`icons written to ${dir}`);
@@ -153,6 +153,6 @@ function featureGraphic() {
 }
 
 mkdirSync(storeDir, { recursive: true });
-writeFileSync(resolve(storeDir, "icon.png"), png(512, 512, render(icon, 512, 0.75, "#ffffff")));
+writeFileSync(resolve(storeDir, "icon.png"), png(512, 512, render(icon, 512, 0.8, "#ffffff")));
 writeFileSync(resolve(storeDir, "featureGraphic.png"), featureGraphic());
 console.log(`store graphics written to ${storeDir}`);

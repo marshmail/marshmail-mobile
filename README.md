@@ -725,7 +725,7 @@ Routes mirror silo-web's URLs; `<n>` is `Account.position`. API paths are relati
   The language is the device's before sign-in, then the user's `settings.language` (server 0.6.0,
   else a choice kept on the device), switched in General settings without a restart
   (`src/state/language.ts`). Tests run in Polish (`jest.setup.ts`).
-- Icons: `assets/icon.svg` is a copy of `silo-web/public/icons/icon.svg` (keep them identical);
+- Icons: `assets/icon.svg` is a copy of `silo-web/public/icons/icon.svg` (keep them identical; both are `silo/docs/brand-icon.svg` without the root `width`/`height`);
   `npm run gen:icons` regenerates the Expo PNGs referenced by `app.config.js`.
 - Before a pull request run `npm run typecheck && npm run lint && npm run format:check && npm test`
   (the CI `check` job also runs `npm run export:android` with `CI=1`).
