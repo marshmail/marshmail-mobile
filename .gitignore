@@ -46,6 +46,6 @@ coverage/
 # Hermes bytecode
 *.hbc
 
-# Firebase configuration of a push build (passed with SILO_GOOGLE_SERVICES_JSON, never committed)
+# Firebase configuration of a push build (passed with MARSHMAIL_GOOGLE_SERVICES_JSON, never committed)
 google-services.json
 GoogleService-Info.plist

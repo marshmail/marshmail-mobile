@@ -1,13 +1,13 @@
-Silopost to aplikacja na Androida do Silopost, otwartego systemu poczty, który uruchamiasz na własnym serwerze. Daje Ci znany układ skrzynki z wiadomościami zebranymi w wątki dla wszystkich skrzynek podłączonych do tego serwera: kont IMAP i SMTP u dowolnych dostawców, obok siebie.
+Marshmail to aplikacja na Androida do Marshmail, otwartego systemu poczty, który uruchamiasz na własnym serwerze. Daje Ci znany układ skrzynki z wiadomościami zebranymi w wątki dla wszystkich skrzynek podłączonych do tego serwera: kont IMAP i SMTP u dowolnych dostawców, obok siebie.
 
-Ważne: potrzebujesz własnego serwera Silopost
-Ta aplikacja jest tylko klientem. Bez działającego serwera Silopost, który utrzymujesz Ty lub Twoja organizacja, nic nie zrobi. Jak go uruchomić: https://github.com/silopost/silo
+Ważne: potrzebujesz własnego serwera Marshmail
+Ta aplikacja jest tylko klientem. Bez działającego serwera Marshmail, który utrzymujesz Ty lub Twoja organizacja, nic nie zrobi. Jak go uruchomić: https://github.com/marshmail/marshmail
 Na ekranie logowania podajesz adres serwera oraz adres i hasło swojej skrzynki. Serwer musi być dostępny przez HTTPS.
 
 Co możesz robić
 • Czytać pocztę w wątkach, z etykietami, folderami i kilkoma kontami, między którymi łatwo się przełączysz
 • Archiwizować lub usuwać wątki gestem przesunięcia, zaznaczać kilka naraz i cofać większość działań
-• Pisać sformatowane wiadomości z załącznikami i obrazami w treści; wersje robocze są wspólne z aplikacją webową Silopost
+• Pisać sformatowane wiadomości z załącznikami i obrazami w treści; wersje robocze są wspólne z aplikacją webową Marshmail
 • Cofać wysłanie, planować wysłanie na później i odkładać wątki na wybrany termin
 • Wyszukiwać z podpowiedziami, ostatnimi wyszukiwaniami i filtrami do kliknięcia
 • Zarządzać filtrami, etykietami, podpisem i urządzeniami zalogowanymi na Twoje konto
@@ -20,7 +20,7 @@ Prywatność
 • Twoja poczta krąży tylko między aplikacją a wybranym przez Ciebie serwerem. Wydawca aplikacji nie prowadzi żadnego serwera, który odbierałby Twoją pocztę, a w aplikacji nie ma reklam, analityki ani raportowania awarii.
 • Zdalne obrazy w wiadomościach są blokowane, dopóki sam ich nie pokażesz.
 • Powiadomienia pokazują nadawcę, temat i początek nowej wiadomości, które aplikacja pobiera z Twojego serwera. To, co przechodzi przez usługi powiadomień, nie zawiera nadawcy, tematu ani treści, tylko identyfikatory konta i wiadomości. Trafia z Twojego serwera przez usługę powiadomień Expo i Google Firebase Cloud Messaging i wymaga usług Google Play.
-• Polityka prywatności (po angielsku): https://github.com/silopost/silo-mobile/blob/main/PRIVACY.md
+• Polityka prywatności (po angielsku): https://github.com/marshmail/marshmail-mobile/blob/main/PRIVACY.md
 
 Otwarte źródła
-Silopost to oprogramowanie o otwartym kodzie na licencji GNU Affero General Public License v3.0. Kod źródłowy, dokumentacja i zgłaszanie błędów: https://github.com/silopost/silo-mobile
+Marshmail to oprogramowanie o otwartym kodzie na licencji GNU Affero General Public License v3.0. Kod źródłowy, dokumentacja i zgłaszanie błędów: https://github.com/marshmail/marshmail-mobile

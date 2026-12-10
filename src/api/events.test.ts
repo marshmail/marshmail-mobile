@@ -11,7 +11,7 @@ import type { SyncStatus, ThreadDetail } from "./types";
 
 jest.mock("expo-router", () => ({ router: { push: jest.fn() } }));
 
-const ME = "silo-mobile/0.1.0#inst_1";
+const ME = "marshmail-mobile/0.1.0#inst_1";
 let qc: QueryClient;
 
 const lists = (threads: ReturnType<typeof thread>[]): ThreadLists => ({
@@ -127,7 +127,7 @@ describe("applyEvent", () => {
     expect(rows()[0]!.labelIds).toEqual(["INBOX"]);
 
     // Another device's change is applied even then.
-    applyEvent(qc, "thread.updated", { ...event, origin: "silo-web/1#x" }, ME);
+    applyEvent(qc, "thread.updated", { ...event, origin: "marshmail-web/1#x" }, ME);
     expect(rows().map((r) => r.id)).toEqual(["t_2"]);
   });
 

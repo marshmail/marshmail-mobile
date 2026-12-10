@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "expo-router/testing-library";
 import * as WebBrowser from "expo-web-browser";
 import { http, HttpResponse } from "msw";
-import { silo, version } from "../../package.json";
+import { marshmail, version } from "../../package.json";
 import { useAuth } from "../state/auth";
 import { sessionBody } from "../test/fixtures";
 import { renderApp, signIn } from "../test/router";
@@ -38,7 +38,7 @@ describe("about", () => {
     await waitFor(() => expect(app.getPathname()).toBe("/settings/about"));
 
     expect(within(await screen.findByTestId("about-app")).getByText(version)).toBeOnTheScreen();
-    expect(screen.getByText(`silo-server ${silo.serverRef}`)).toBeOnTheScreen();
+    expect(screen.getByText(`marshmail-server ${marshmail.serverRef}`)).toBeOnTheScreen();
     expect(within(screen.getByTestId("about-server")).getByText(SERVER_URL)).toBeOnTheScreen();
     expect(
       await within(screen.getByTestId("about-server-version")).findByText("0.3.1"),
@@ -53,7 +53,7 @@ describe("about", () => {
 
     await fireEvent.press(await screen.findByTestId("about-license"));
     expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
-      "https://github.com/silopost/silo-mobile",
+      "https://github.com/marshmail/marshmail-mobile",
     );
 
     await fireEvent.press(screen.getByTestId("about-sessions"));
@@ -65,7 +65,7 @@ describe("about", () => {
 
     await fireEvent.press(await screen.findByTestId("about-privacy"));
     expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
-      "https://github.com/silopost/silo-mobile/blob/main/PRIVACY.md",
+      "https://github.com/marshmail/marshmail-mobile/blob/main/PRIVACY.md",
     );
   });
 

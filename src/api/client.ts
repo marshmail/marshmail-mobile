@@ -8,11 +8,11 @@ import { getInstallationId } from "./storage";
 export type Api = Client<paths>;
 
 /**
- * Value of X-Silo-Client: the server echoes it as `origin` in the events a request causes, so the
+ * Value of X-Marshmail-Client: the server echoes it as `origin` in the events a request causes, so the
  * app can recognise its own changes (plan 5.4).
  */
 export async function clientId(): Promise<string> {
-  return `silo-mobile/${version}#${await getInstallationId()}`;
+  return `marshmail-mobile/${version}#${await getInstallationId()}`;
 }
 
 /** URL of the REST API of an instance, from the address the user entered. */
@@ -24,7 +24,7 @@ const bearer = (token: string) => `Bearer ${token}`;
 
 const headers: Middleware = {
   async onRequest({ request }) {
-    request.headers.set("X-Silo-Client", await clientId());
+    request.headers.set("X-Marshmail-Client", await clientId());
     const token = useAuth.getState().token;
     if (token) request.headers.set("Authorization", bearer(token));
     return request;
@@ -40,7 +40,7 @@ const headers: Middleware = {
   },
 };
 
-/** A client of one Silo instance; used directly for /meta and sign-in before one is stored. */
+/** A client of one Marshmail instance; used directly for /meta and sign-in before one is stored. */
 export function createApiClient(serverUrl: string): Api {
   const client = createClient<paths>({
     baseUrl: apiBaseUrl(serverUrl),
@@ -56,7 +56,7 @@ let current: { serverUrl: string; client: Api } | undefined;
 /** The client of the instance the user is signed in to. */
 export function api(): Api {
   const { serverUrl } = useAuth.getState();
-  if (!serverUrl) throw new Error("No Silo server configured");
+  if (!serverUrl) throw new Error("No Marshmail server configured");
   if (current?.serverUrl !== serverUrl) current = { serverUrl, client: createApiClient(serverUrl) };
   return current.client;
 }

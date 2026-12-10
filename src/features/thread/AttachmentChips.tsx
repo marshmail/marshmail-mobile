@@ -49,7 +49,7 @@ export async function openAttachment(
   const download = FileSystem.createDownloadResumable(
     `${apiBaseUrl(serverUrl)}/attachments/${encodeURIComponent(a.id)}`,
     target,
-    { headers: { Authorization: `Bearer ${token}`, "X-Silo-Client": await clientId() } },
+    { headers: { Authorization: `Bearer ${token}`, "X-Marshmail-Client": await clientId() } },
     (p) => {
       const total = p.totalBytesExpectedToWrite > 0 ? p.totalBytesExpectedToWrite : a.size;
       if (total > 0) onProgress?.(Math.min(1, p.totalBytesWritten / total));

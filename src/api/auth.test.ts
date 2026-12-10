@@ -34,8 +34,8 @@ describe("login", () => {
       password: "secret",
       client: { kind: "bearer", name: "Pixel 8" },
     });
-    expect(SecureStore.setItemAsync).toHaveBeenCalledWith("silo.token", "tok_new");
-    expect(secureStore().get("silo.serverUrl")).toBe(SERVER_URL);
+    expect(SecureStore.setItemAsync).toHaveBeenCalledWith("marshmail.token", "tok_new");
+    expect(secureStore().get("marshmail.serverUrl")).toBe(SERVER_URL);
     expect(useAuth.getState()).toMatchObject({
       status: "signedIn",
       serverUrl: SERVER_URL,
@@ -57,14 +57,14 @@ describe("login", () => {
     ).rejects.toMatchObject({ status: 401, code: "invalid_credentials" });
 
     expect(useAuth.getState().status).toBe("signedOut");
-    expect(secureStore().has("silo.token")).toBe(false);
+    expect(secureStore().has("marshmail.token")).toBe(false);
   });
 });
 
 describe("restoreAuth", () => {
   it("signs in from the stored token at start-up", async () => {
-    secureStore().set("silo.serverUrl", SERVER_URL);
-    secureStore().set("silo.token", "tok_1");
+    secureStore().set("marshmail.serverUrl", SERVER_URL);
+    secureStore().set("marshmail.token", "tok_1");
     useAuth.setState({ status: "loading" });
 
     await restoreAuth();
@@ -73,7 +73,7 @@ describe("restoreAuth", () => {
   });
 
   it("is signed out without a token but keeps the server address", async () => {
-    secureStore().set("silo.serverUrl", SERVER_URL);
+    secureStore().set("marshmail.serverUrl", SERVER_URL);
     useAuth.setState({ status: "loading" });
 
     await restoreAuth();
@@ -84,8 +84,8 @@ describe("restoreAuth", () => {
 
 describe("logout", () => {
   beforeEach(() => {
-    secureStore().set("silo.serverUrl", SERVER_URL);
-    secureStore().set("silo.token", "tok_1");
+    secureStore().set("marshmail.serverUrl", SERVER_URL);
+    secureStore().set("marshmail.token", "tok_1");
     useAuth.setState({ status: "signedIn", serverUrl: SERVER_URL, token: "tok_1" });
   });
 
@@ -102,8 +102,8 @@ describe("logout", () => {
 
     expect(auth).toBe("Bearer tok_1");
     expect(useAuth.getState().status).toBe("signedOut");
-    expect(secureStore().has("silo.token")).toBe(false);
-    expect(secureStore().get("silo.serverUrl")).toBe(SERVER_URL);
+    expect(secureStore().has("marshmail.token")).toBe(false);
+    expect(secureStore().get("marshmail.serverUrl")).toBe(SERVER_URL);
   });
 
   it("signs out locally when the session had already ended (401)", async () => {
@@ -116,7 +116,7 @@ describe("logout", () => {
     await logout();
 
     expect(useAuth.getState().status).toBe("signedOut");
-    expect(secureStore().has("silo.token")).toBe(false);
+    expect(secureStore().has("marshmail.token")).toBe(false);
   });
 });
 

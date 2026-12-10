@@ -8,7 +8,7 @@ import { plural as pluralOf, type Locale, type PluralForms } from "./plural";
 export type { Messages } from "./messages/en";
 export type { Locale } from "./plural";
 
-/** UI languages of the app: the enum of settings.language (silo-server), English first. */
+/** UI languages of the app: the enum of settings.language (marshmail-server), English first. */
 export const LOCALES: readonly Locale[] = ["en", "pl"];
 export const DEFAULT_LOCALE: Locale = "en";
 

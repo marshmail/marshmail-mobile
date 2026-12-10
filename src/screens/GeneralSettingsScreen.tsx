@@ -70,7 +70,7 @@ function SwipePreview({ action }: { action: SwipeAction }) {
 }
 
 /**
- * "Ustawienia ogólne" of the Gmail app. With server 0.4.0 the section "Konto Silo
+ * "Ustawienia ogólne" of the Gmail app. With server 0.4.0 the section "Konto Marshmail
  * (synchronizowane)" edits GET/PATCH /settings (density, undo-send time, signature, time zone),
  * shared by every device; the rest stays on this device (useUi), as all of it does with 0.3.0.
  * Every entry shows its current value under the title; choices open a radio dialog, booleans are

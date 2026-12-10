@@ -52,14 +52,14 @@ export function useResync() {
   });
 }
 
-/** Initial sync progress in percent, or null while the totals are unknown (port of silo-web). */
+/** Initial sync progress in percent, or null while the totals are unknown (port of marshmail-web). */
 export function progressPercent(s: SyncStatus): number | null {
   const { messagesDone, messagesTotal } = s.initialSync;
   if (!messagesTotal) return null;
   return Math.min(100, Math.floor((messagesDone / messagesTotal) * 100));
 }
 
-/** Whether the account is still in its first synchronisation (port of silo-web). */
+/** Whether the account is still in its first synchronisation (port of marshmail-web). */
 export function isInitialSync(s: SyncStatus): boolean {
   return s.state === "initial_sync" || (!s.initialSyncDoneAt && s.initialSync.phase !== "done");
 }

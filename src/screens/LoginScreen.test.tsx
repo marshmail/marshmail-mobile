@@ -33,7 +33,7 @@ const problem = (status: number, code: string, headers?: Record<string, string>)
 
 async function fillAndSubmit() {
   await renderScreen(<LoginScreen />);
-  await fireEvent.changeText(screen.getByLabelText("Adres serwera"), "silo.test");
+  await fireEvent.changeText(screen.getByLabelText("Adres serwera"), "marshmail.test");
   await fireEvent.changeText(screen.getByLabelText("Adres e-mail"), "ala@example.com");
   await fireEvent.changeText(screen.getByLabelText("Hasło"), "secret");
   await fireEvent.press(screen.getByRole("button", { name: "Zaloguj" }));
@@ -47,14 +47,14 @@ describe("LoginScreen", () => {
 
   it("shows the server version for the typed address", async () => {
     await renderScreen(<LoginScreen />);
-    await fireEvent.changeText(screen.getByLabelText("Adres serwera"), "silo.test");
-    expect(await screen.findByText("Silo · serwer 0.3.0")).toBeOnTheScreen();
+    await fireEvent.changeText(screen.getByLabelText("Adres serwera"), "marshmail.test");
+    expect(await screen.findByText("Marshmail · serwer 0.3.0")).toBeOnTheScreen();
   });
 
   it("explains an invalid server address", async () => {
     await renderScreen(<LoginScreen />);
     const field = screen.getByLabelText("Adres serwera");
-    await fireEvent.changeText(field, "ftp://silo.test");
+    await fireEvent.changeText(field, "ftp://marshmail.test");
     await fireEvent(field, "blur");
     expect(await screen.findByText(/Wpisz adres serwera/)).toBeOnTheScreen();
   });
@@ -93,6 +93,6 @@ describe("LoginScreen", () => {
     await fillAndSubmit();
     await waitFor(() => expect(useAuth.getState().status).toBe("signedIn"));
     expect(useAuth.getState().serverUrl).toBe(SERVER_URL);
-    expect(secureStore().get("silo.token")).toBe("tok_new");
+    expect(secureStore().get("marshmail.token")).toBe("tok_new");
   });
 });

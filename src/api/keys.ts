@@ -1,7 +1,7 @@
 /** Filter of a thread list: `labelId` undefined is all mail ("Wszystkie"), `q` a search. */
 export type ListFilter = { labelId?: string; q?: string };
 
-/** Query keys (plan 6.4), the same shapes as silo-web's. */
+/** Query keys (plan 6.4), the same shapes as marshmail-web's. */
 export const keys = {
   session: ["session"] as const,
   /** Per instance: the sign-in screen asks the address being typed. */

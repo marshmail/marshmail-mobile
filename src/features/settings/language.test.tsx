@@ -50,7 +50,7 @@ describe("a server with settings.language (0.6.0)", () => {
     serveSettings("en");
     await renderApp("/settings/general");
 
-    expect(await screen.findByText("Silo account (synced)")).toBeOnTheScreen();
+    expect(await screen.findByText("Marshmail account (synced)")).toBeOnTheScreen();
     expect(getLocale()).toBe("en");
     expect(useUi.getState().language).toBe("en");
     expect(within(screen.getByTestId("setting-language")).getByText("English")).toBeOnTheScreen();
@@ -60,13 +60,13 @@ describe("a server with settings.language (0.6.0)", () => {
     serveSettings("en");
     await renderApp("/settings/general");
     // The screen comes back in English once the session is read.
-    await screen.findByText("Silo account (synced)");
+    await screen.findByText("Marshmail account (synced)");
 
     await fireEvent.press(screen.getByTestId("setting-language"));
     await fireEvent.press(await screen.findByTestId("choice-pl"));
 
     await waitFor(() => expect(patches).toEqual([{ language: "pl" }]));
-    expect(await screen.findByText("Konto Silo (synchronizowane)")).toBeOnTheScreen();
+    expect(await screen.findByText("Konto Marshmail (synchronizowane)")).toBeOnTheScreen();
     expect(within(screen.getByTestId("setting-language")).getByText("Polski")).toBeOnTheScreen();
     expect(useUi.getState().language).toBe("pl");
   });
@@ -76,7 +76,7 @@ describe("a server with settings.language (0.6.0)", () => {
     refuse = true;
     await renderApp("/settings/general");
     // The screen comes back in English once the session is read.
-    await screen.findByText("Silo account (synced)");
+    await screen.findByText("Marshmail account (synced)");
 
     await fireEvent.press(screen.getByTestId("setting-language"));
     await fireEvent.press(await screen.findByTestId("choice-pl"));
@@ -104,7 +104,7 @@ describe("an older server (0.4.0) without settings.language", () => {
     await fireEvent.press(item);
     await fireEvent.press(await screen.findByTestId("choice-en"));
 
-    expect(await screen.findByText("Silo account (synced)")).toBeOnTheScreen();
+    expect(await screen.findByText("Marshmail account (synced)")).toBeOnTheScreen();
     expect(within(screen.getByTestId("setting-language")).getByText("English")).toBeOnTheScreen();
     expect(useUi.getState().language).toBe("en");
     expect(patches).toEqual([]);

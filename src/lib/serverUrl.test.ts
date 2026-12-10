@@ -5,7 +5,7 @@ describe("normalizeServerUrl", () => {
     ["mail.example.com", "https://mail.example.com"],
     ["  https://mail.example.com/  ", "https://mail.example.com"],
     ["http://192.168.1.10:8080", "http://192.168.1.10:8080"],
-    ["https://example.com/silo/", "https://example.com/silo"],
+    ["https://example.com/marshmail/", "https://example.com/marshmail"],
     ["https://mail.example.com/api/v1", "https://mail.example.com"],
     ["HTTPS://Mail.Example.com", "https://mail.example.com"],
   ])("accepts %j as %j", (input, expected) => {

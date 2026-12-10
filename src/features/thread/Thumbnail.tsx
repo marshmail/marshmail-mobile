@@ -13,9 +13,9 @@ import { useAuth } from "../../state/auth";
 export type AuthImageSource = { uri: string; headers: Record<string, string> };
 
 /**
- * An `Image` source for a path under /api/v1 with Authorization and X-Silo-Client, or null until
+ * An `Image` source for a path under /api/v1 with Authorization and X-Marshmail-Client, or null until
  * the client id is known (or signed out). React Native's `Image` sends `headers` on Android and
- * iOS; its image cache may keep the answer after sign-out (see docs/NOTES-FOR-SILO.md).
+ * iOS; its image cache may keep the answer after sign-out (see docs/NOTES-FOR-MARSHMAIL.md).
  */
 export function useAuthImageSource(path: string): AuthImageSource | null {
   const { serverUrl, token } = useAuth();
@@ -23,7 +23,7 @@ export function useAuthImageSource(path: string): AuthImageSource | null {
   if (!serverUrl || !token || !client) return null;
   return {
     uri: `${apiBaseUrl(serverUrl)}${path}`,
-    headers: { Authorization: `Bearer ${token}`, "X-Silo-Client": client },
+    headers: { Authorization: `Bearer ${token}`, "X-Marshmail-Client": client },
   };
 }
 

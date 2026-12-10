@@ -22,7 +22,9 @@ async function stored(): Promise<Record<string, unknown>> {
     getItem: (key: string) => Promise<string | null>;
   };
   return (
-    JSON.parse((await storage.getItem("silo.ui")) ?? "{}") as { state: Record<string, unknown> }
+    JSON.parse((await storage.getItem("marshmail.ui")) ?? "{}") as {
+      state: Record<string, unknown>;
+    }
   ).state;
 }
 
@@ -154,7 +156,7 @@ describe("synced settings (server 0.4.0)", () => {
     await screen.findByTestId("setting-undo-send");
     const item = screen.getByTestId("setting-density");
     expect(within(item).getByText("Domyślna")).toBeOnTheScreen();
-    expect(screen.getByText("Konto Silo (synchronizowane)")).toBeOnTheScreen();
+    expect(screen.getByText("Konto Marshmail (synchronizowane)")).toBeOnTheScreen();
     await fireEvent.press(item);
     await fireEvent.press(await screen.findByTestId("choice-comfortable"));
 
@@ -204,6 +206,6 @@ describe("synced settings (server 0.4.0)", () => {
     await renderApp("/settings/general");
     expect(await screen.findByTestId("setting-density")).toBeOnTheScreen();
     expect(screen.queryByTestId("setting-undo-send")).toBeNull();
-    expect(screen.queryByText("Konto Silo (synchronizowane)")).toBeNull();
+    expect(screen.queryByText("Konto Marshmail (synchronizowane)")).toBeNull();
   });
 });

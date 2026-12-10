@@ -1,10 +1,10 @@
-// Read-only smoke test of a live silo-server, done the way silo-mobile talks to it: bearer session
-// (ADR 0007), X-Silo-Client, the reads of the start screen, a thread, its HTML and the events.
+// Read-only smoke test of a live marshmail-server, done the way marshmail-mobile talks to it: bearer session
+// (ADR 0007), X-Marshmail-Client, the reads of the start screen, a thread, its HTML and the events.
 // Nothing is modified except creating and deleting this script's own bearer session.
 //
-//   SILO_URL=http://localhost:8090 SILO_EMAIL=... SILO_PASSWORD=... npm run smoke:api
+//   MARSHMAIL_URL=http://localhost:8090 MARSHMAIL_EMAIL=... MARSHMAIL_PASSWORD=... npm run smoke:api
 //
-// Env: SILO_URL, SILO_EMAIL, SILO_PASSWORD (required), SILO_DEVICE (session name, default "smoke").
+// Env: MARSHMAIL_URL, MARSHMAIL_EMAIL, MARSHMAIL_PASSWORD (required), MARSHMAIL_DEVICE (session name, default "smoke").
 // Prints a table step -> status -> ms with counts only (no mail content, no secrets). Exit code 1
 // when a step fails or the server does not answer.
 import { readFile } from "node:fs/promises";
@@ -14,24 +14,24 @@ import { fileURLToPath } from "node:url";
 const root = resolve(fileURLToPath(import.meta.url), "../..");
 const { version } = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
 
-const serverUrl = (process.env.SILO_URL ?? "").replace(/\/+$/, "");
-const email = process.env.SILO_EMAIL ?? "";
-const password = process.env.SILO_PASSWORD ?? "";
-const device = process.env.SILO_DEVICE || "smoke";
+const serverUrl = (process.env.MARSHMAIL_URL ?? "").replace(/\/+$/, "");
+const email = process.env.MARSHMAIL_EMAIL ?? "";
+const password = process.env.MARSHMAIL_PASSWORD ?? "";
+const device = process.env.MARSHMAIL_DEVICE || "smoke";
 if (!serverUrl || !email || !password) {
-  console.error("smoke-api: set SILO_URL, SILO_EMAIL and SILO_PASSWORD");
+  console.error("smoke-api: set MARSHMAIL_URL, MARSHMAIL_EMAIL and MARSHMAIL_PASSWORD");
   process.exit(2);
 }
 
 const base = `${serverUrl}/api/v1`;
-const clientHeader = `silo-mobile/${version}#smoke`;
+const clientHeader = `marshmail-mobile/${version}#smoke`;
 const rows = [];
 let token;
 let failed = false;
 
 /** One request; records the row and returns {status, body} (body: parsed JSON or text). */
 async function step(name, method, path, { body, expect = [200], text = false, note } = {}) {
-  const headers = { "X-Silo-Client": clientHeader, Accept: "application/json" };
+  const headers = { "X-Marshmail-Client": clientHeader, Accept: "application/json" };
   if (token) headers.Authorization = `Bearer ${token}`;
   if (body) headers["Content-Type"] = "application/json";
   const started = performance.now();
@@ -185,7 +185,7 @@ try {
 }
 
 const widths = { step: 34, status: 6, ms: 6 };
-console.log(`silo-mobile ${version} smoke test against ${serverUrl}`);
+console.log(`marshmail-mobile ${version} smoke test against ${serverUrl}`);
 console.log(
   `${"step".padEnd(widths.step)} ${"status".padEnd(widths.status)} ${"ms".padStart(widths.ms)}  detail`,
 );

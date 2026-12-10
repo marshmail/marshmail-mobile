@@ -7,7 +7,7 @@ type Props = {
   size?: number;
 };
 
-/** Circle with the first letter of the name, in a colour fixed per address (port of silo-web). */
+/** Circle with the first letter of the name, in a colour fixed per address (port of marshmail-web). */
 export function Avatar({ address, size = 32 }: Props) {
   return (
     <View

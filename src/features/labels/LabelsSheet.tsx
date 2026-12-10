@@ -20,7 +20,7 @@ type Props = {
   onApply: (add: string[], remove: string[]) => void;
 };
 
-/** Checkbox state of a label: on all, some or none of the threads (as silo-web's popover). */
+/** Checkbox state of a label: on all, some or none of the threads (as marshmail-web's popover). */
 export function labelStatus(id: string, threads: { labelIds: string[] }[]): Status {
   const count = threads.filter((th) => th.labelIds.includes(id)).length;
   if (count === 0) return "unchecked";

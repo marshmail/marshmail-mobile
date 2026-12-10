@@ -1,1 +1,1 @@
-Aplikacja pocztowa do Twojego własnego serwera Silopost: wątki, etykiety, konta
+Aplikacja pocztowa do Twojego własnego serwera Marshmail: wątki, etykiety, konta

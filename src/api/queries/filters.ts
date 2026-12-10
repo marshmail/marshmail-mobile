@@ -25,7 +25,7 @@ export function useFilters(accountId: string | undefined) {
   };
 }
 
-/** The whole filter as PUT /filters/{id} wants it (a full replacement), a port of silo-web's. */
+/** The whole filter as PUT /filters/{id} wants it (a full replacement), a port of marshmail-web's. */
 export const filterBody = (f: Filter, patch: Partial<FilterBody> = {}): FilterBody => ({
   accountId: f.accountId,
   name: f.name,

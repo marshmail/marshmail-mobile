@@ -1,6 +1,6 @@
 /**
  * GENERATED FILE, DO NOT EDIT.
- * Source: silo-server api/openapi.yaml
+ * Source: marshmail-server api/openapi.yaml
  * Regenerate with `npm run gen:api` (see README, "API contract").
  */
 
@@ -37,7 +37,7 @@ export interface paths {
         put?: never;
         /**
          * Find the server settings of an address
-         * @description Looks the address up in the Thunderbird ISPDB, the autoconfig file of its domain (autoconfig.<domain>, /.well-known/autoconfig), its SRV records (RFC 6186) and, last, the usual host names checked by a TLS handshake (no login), within 8 s. The response is 200 even when nothing is found (`imap` and `smtp` null, reasons in `sources`). `params` plus a password is a ConnectionParams body for POST /accounts/test. When the instance only allows its default servers (SILO_ALLOW_CUSTOM_SERVERS=false in mode imap) it answers with them at once (`source: default`) without contacting anything. Limited per user (10 per minute): 429 rate_limited.
+         * @description Looks the address up in the Thunderbird ISPDB, the autoconfig file of its domain (autoconfig.<domain>, /.well-known/autoconfig), its SRV records (RFC 6186) and, last, the usual host names checked by a TLS handshake (no login), within 8 s. The response is 200 even when nothing is found (`imap` and `smtp` null, reasons in `sources`). `params` plus a password is a ConnectionParams body for POST /accounts/test. When the instance only allows its default servers (MARSHMAIL_ALLOW_CUSTOM_SERVERS=false in mode imap) it answers with them at once (`source: default`) without contacting anything. Limited per user (10 per minute): 429 rate_limited.
          */
         post: operations["discoverAccount"];
         delete?: never;
@@ -77,7 +77,7 @@ export interface paths {
         put?: never;
         post?: never;
         /**
-         * Remove an account from Silo
+         * Remove an account from Marshmail
          * @description Deletes the account and everything cached for it. The mail server is not touched.
          */
         delete: operations["deleteAccount"];
@@ -258,7 +258,7 @@ export interface paths {
         post?: never;
         /**
          * Delete a user
-         * @description Removes the user with their accounts and everything Silo cached for them; mail servers are not touched. Admins cannot delete themselves (409 admin_self_change).
+         * @description Removes the user with their accounts and everything Marshmail cached for them; mail servers are not touched. Admins cannot delete themselves (409 admin_self_change).
          */
         delete: operations["adminDeleteUser"];
         options?: never;
@@ -421,7 +421,7 @@ export interface paths {
         put?: never;
         /**
          * Start a draft
-         * @description Creates a draft with the DRAFT label: a new message, or with replyToMessageId a reply (reply: the sender or Reply-To; replyAll: also the other recipients without the account) in the thread of that message, or a forward (new thread). Subject (Re:/Fwd:) and quoted body are prefilled. Nothing reaches the mail server before the first PUT. The quote is the sanitised HTML of the original (its text when it has no HTML); a body not downloaded yet is fetched first (up to 10 s), else the quote is the snippet and warnings has quote_unavailable. Inline pictures shown by the quote are copied to the draft (inline, same cid). A forward also carries the attachments of the original (attachments, ids for attachmentIds); parts that cannot be downloaded are left out (attachments_unavailable), as are those over the attachment limit together (attachments_too_large).
+         * @description Creates a draft with the DRAFT label: a new message, or with replyToMessageId a reply (reply: the sender or Reply-To; replyAll: also the other recipients without the account) in the thread of that message, or a forward (new thread). Subject (Re:/Fwd:) and quoted body are prefilled. Nothing reaches the mail server before the first PUT. The quote is the sanitised HTML of the original (its text when it has no HTML, as escaped paragraphs in a blockquote). The HTML of an HTML original is balanced, its style sheets are scoped to the quote, and it is wrapped in an element with the class marshmail_quote (a reply: blockquote with a Gmail-like style; a forward: div after the header paragraph); clients keep that element unchanged (drafts quoted before the rename from Silopost carry the class silo_quote instead). A body not downloaded yet is fetched first (up to 10 s), else the quote is the snippet and warnings has quote_unavailable. Inline pictures shown by the quote are copied to the draft (inline, same cid). A forward also carries the attachments of the original (attachments, ids for attachmentIds); parts that cannot be downloaded are left out (attachments_unavailable), as are those over the attachment limit together (attachments_too_large).
          */
         post: operations["createDraft"];
         delete?: never;
@@ -450,7 +450,7 @@ export interface paths {
         post?: never;
         /**
          * Discard a draft
-         * @description Deletes the draft and its message in Silo at once; its copy in the server's Drafts folder is removed by a queued operation.
+         * @description Deletes the draft and its message in Marshmail at once; its copy in the server's Drafts folder is removed by a queued operation.
          */
         delete: operations["deleteDraft"];
         options?: never;
@@ -469,7 +469,7 @@ export interface paths {
         put?: never;
         /**
          * Send a draft
-         * @description Queues the draft as last saved (save it first). The message is built at once (Bcc only in the envelope) and labelled SCHEDULED; it leaves undoSendSeconds (5, 10, 20 or 30; 5 by default) later, or at sendAt. Until undoUntil, POST /outbound/{id}/cancel brings the draft back. After sending: SENT, a copy in the Sent folder (when the account's sentAppend is on; otherwise the server's own copy is matched by Message-ID), \Answered or $Forwarded on the original, the copy in Drafts removed. Delivery problems are retried (30 s, 2 min, 10 min, 30 min); a refusal fails the send at once and the message is a draft again (outbound.status event with error). 422 no_recipients / invalid_address, 413 message_too_large (over SILO_MAX_ATTACHMENT_BYTES; the SMTP server's SIZE is checked when sending), 409 send_in_progress.
+         * @description Queues the draft as last saved (save it first). The message is built at once (Bcc only in the envelope) and labelled SCHEDULED; it leaves undoSendSeconds (5, 10, 20 or 30; 5 by default) later, or at sendAt. Until undoUntil, POST /outbound/{id}/cancel brings the draft back. After sending: SENT, a copy in the Sent folder (when the account's sentAppend is on; otherwise the server's own copy is matched by Message-ID), \Answered or $Forwarded on the original, the copy in Drafts removed. Delivery problems are retried (30 s, 2 min, 10 min, 30 min); a refusal fails the send at once and the message is a draft again (outbound.status event with error). 422 no_recipients / invalid_address, 413 message_too_large (over MARSHMAIL_MAX_ATTACHMENT_BYTES; the SMTP server's SIZE is checked when sending), 409 send_in_progress.
          */
         post: operations["sendDraft"];
         delete?: never;
@@ -741,7 +741,7 @@ export interface paths {
         };
         /**
          * OAuth2 redirect URI (browser only)
-         * @description The provider redirects the browser here; no session is needed (the state identifies the user, the cookie set by start the browser). The code is exchanged, the account tested with XOAUTH2 and created (or its authorization renewed), then 303 to SILO_PUBLIC_URL + returnTo with `?oauth=ok&accountId=acc_X` or `?oauth=error&code=<code>`: oauth_denied, oauth_state_invalid, oauth_exchange_failed, oauth_no_email, oauth_account_mismatch, account_limit_reached, account_test_failed, internal_error. The admin registers SILO_PUBLIC_URL + /api/v1/oauth/{provider}/callback with the provider.
+         * @description The provider redirects the browser here; no session is needed (the state identifies the user, the cookie set by start the browser). The code is exchanged, the account tested with XOAUTH2 and created (or its authorization renewed), then 303 to MARSHMAIL_PUBLIC_URL + returnTo with `?oauth=ok&accountId=acc_X` or `?oauth=error&code=<code>`: oauth_denied, oauth_state_invalid, oauth_exchange_failed, oauth_no_email, oauth_account_mismatch, account_limit_reached, account_test_failed, internal_error. The admin registers MARSHMAIL_PUBLIC_URL + /api/v1/oauth/{provider}/callback with the provider.
          */
         get: operations["oauthCallback"];
         put?: never;
@@ -763,7 +763,7 @@ export interface paths {
         put?: never;
         /**
          * Start adding (or re-authorizing) an account with OAuth2
-         * @description Returns the provider's authorization URL (authorization code flow with PKCE). The browser opens it; the provider sends it back to GET /oauth/{provider}/callback, which adds the account and redirects to SILO_PUBLIC_URL + returnTo. 404 when the provider is not configured on the instance, or for an accountId that is not an OAuth account of the user with this provider.
+         * @description Returns the provider's authorization URL (authorization code flow with PKCE). The browser opens it; the provider sends it back to GET /oauth/{provider}/callback, which adds the account and redirects to MARSHMAIL_PUBLIC_URL + returnTo. 404 when the provider is not configured on the instance, or for an accountId that is not an OAuth account of the user with this provider.
          */
         post: operations["startOAuth"];
         delete?: never;
@@ -864,7 +864,7 @@ export interface paths {
         put?: never;
         /**
          * Sign in
-         * @description In imap mode the credentials are verified with LOGIN on the default mail server. A new user and first account are created on first success. When the mail server is unreachable, a known user with the right password is let in and the account reports state `backoff`. In local mode the Silo password is checked (no mail server, no user or account is created); a user with TOTP enabled must also send totpCode: without it a correct password answers 401 totp_required, with a wrong code 401 invalid_credentials (a backup code works once). Every failure answers 401 invalid_credentials after a constant minimum time. Browsers get the silo_session cookie; with client.kind=bearer (native clients) no cookie is set and the body carries a token for the Authorization: Bearer header instead (shown once).
+         * @description In imap mode the credentials are verified with LOGIN on the default mail server. A new user and first account are created on first success. When the mail server is unreachable, a known user with the right password is let in and the account reports state `backoff`. In local mode the Marshmail password is checked (no mail server, no user or account is created); a user with TOTP enabled must also send totpCode: without it a correct password answers 401 totp_required, with a wrong code 401 invalid_credentials (a backup code works once). Every failure answers 401 invalid_credentials after a constant minimum time. Browsers get the marshmail_session cookie; with client.kind=bearer (native clients) no cookie is set and the body carries a token for the Authorization: Bearer header instead (shown once).
          */
         post: operations["login"];
         /** Sign out */
@@ -884,7 +884,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Change the Silo password
+         * Change the Marshmail password
          * @description Mode local only (409 not_available in mode imap, where the mailbox password is used). A wrong currentPassword is 403 invalid_credentials (throttled like sign-in). Every other session of the user is signed out; the current one stays.
          */
         post: operations["changePassword"];
@@ -1107,12 +1107,12 @@ export interface paths {
         put?: never;
         /**
          * Snooze a thread until a time
-         * @description The messages of the thread that are in INBOX turn SNOOZED at once (pendingSync) and move to the Snoozed folder of the mail server after the undo window (folder role snoozed; Silo creates the folder, named by the snoozed folder mapping or Snoozed, on the first snooze), with the keyword $SiloSnoozed when the server keeps keywords, so other clients do not show them in their inbox either. At until (precision 30 s, Silo must be running) they go back to INBOX, the newest unread, and the thread moves to the top of the list; a new message in the thread wakes it at once. Snoozing a snoozed thread again only changes its time. The answer can be undone with POST /operations/{id}/undo. A thread without mail in INBOX is 409 not_in_inbox (snooze is an inbox action, as in Gmail); until less than 30 seconds or more than a year ahead is 422 invalid_snooze. SNOOZED cannot be added with modify.
+         * @description The messages of the thread that are in INBOX turn SNOOZED at once (pendingSync) and move to the Snoozed folder of the mail server after the undo window (folder role snoozed; Marshmail creates the folder, named by the snoozed folder mapping or Snoozed, on the first snooze), with the keyword $MarshmailSnoozed when the server keeps keywords, so other clients do not show them in their inbox either. At until (precision 30 s, Marshmail must be running) they go back to INBOX, the newest unread, and the thread moves to the top of the list; a new message in the thread wakes it at once. Snoozing a snoozed thread again only changes its time. The answer can be undone with POST /operations/{id}/undo. A thread without mail in INBOX is 409 not_in_inbox (snooze is an inbox action, as in Gmail); until less than 30 seconds or more than a year ahead is 422 invalid_snooze. SNOOZED cannot be added with modify.
          */
         post: operations["snoozeThread"];
         /**
          * Wake a snoozed thread now
-         * @description The same as the wake-up at the snooze time: the messages go back to INBOX at once (no undo window), without $SiloSnoozed, the newest unread, and the thread moves to the top of the list. Not undoable (operationId null). A thread that is not snoozed is 409 not_snoozed.
+         * @description The same as the wake-up at the snooze time: the messages go back to INBOX at once (no undo window), without $MarshmailSnoozed, the newest unread, and the thread moves to the top of the list. Not undoable (operationId null). A thread that is not snoozed is 409 not_snoozed.
          */
         delete: operations["unsnoozeThread"];
         options?: never;
@@ -1211,7 +1211,7 @@ export interface paths {
         put?: never;
         /**
          * Upload a draft attachment
-         * @description multipart/form-data with one file part (any field name). The file is streamed to the blob store; its id goes to attachmentIds of PUT /drafts/{id}. Uploads not attached to a draft are deleted after 24 h. A file over the instance limit (SILO_MAX_ATTACHMENT_BYTES, 25 MB by default) is 413 upload_too_large. A picture pasted into the editor is uploaded with inline=true (a form field before the file, or the query parameter): the answer carries its cid, which the client puts in bodyHtml as <img src="cid:<cid>">; the server sends it in multipart/related with that Content-ID. Only image/* can be inline (422 inline_not_image).
+         * @description multipart/form-data with one file part (any field name). The file is streamed to the blob store; its id goes to attachmentIds of PUT /drafts/{id}. Uploads not attached to a draft are deleted after 24 h. A file over the instance limit (MARSHMAIL_MAX_ATTACHMENT_BYTES, 25 MB by default) is 413 upload_too_large. A picture pasted into the editor is uploaded with inline=true (a form field before the file, or the query parameter): the answer carries its cid, which the client puts in bodyHtml as <img src="cid:<cid>">; the server sends it in multipart/related with that Content-ID. Only image/* can be inline (422 inline_not_image).
          */
         post: operations["uploadAttachment"];
         delete?: never;
@@ -1226,7 +1226,7 @@ export interface components {
     schemas: {
         Account: {
             /**
-             * @description How Silo signs in to the servers: the stored password, or OAuth2 (XOAUTH2; re-authorize with POST /oauth/{provider}/start and accountId after auth_failed).
+             * @description How Marshmail signs in to the servers: the stored password, or OAuth2 (XOAUTH2; re-authorize with POST /oauth/{provider}/start and accountId after auth_failed).
              * @enum {string}
              */
             authType: "password" | "xoauth2";
@@ -1244,12 +1244,12 @@ export interface components {
             lastSyncAt: string | null;
             /**
              * Format: int64
-             * @description Order of the account among the user's accounts (0 first); account lists are sorted by it. silo-web maps /u/<n> to the n-th account.
+             * @description Order of the account among the user's accounts (0 first); account lists are sorted by it. marshmail-web maps /u/<n> to the n-th account.
              */
             position: number;
             /** @enum {string} */
             provider: "generic" | "gmail" | "microsoft";
-            /** @description Whether Silo copies sent messages to the Sent folder itself (servers that do not). */
+            /** @description Whether Marshmail copies sent messages to the Sent folder itself (servers that do not). */
             sentAppend: boolean;
             smtpHost: string;
             /** Format: int64 */
@@ -1272,7 +1272,7 @@ export interface components {
         };
         AdminAccount: {
             /**
-             * @description How Silo signs in to the servers (see Account.authType).
+             * @description How Marshmail signs in to the servers (see Account.authType).
              * @enum {string}
              */
             authType: "password" | "xoauth2";
@@ -1310,7 +1310,7 @@ export interface components {
             /** Format: email */
             email: string;
             isAdmin?: boolean;
-            /** @description Silo password; generated and returned once as temporaryPassword when omitted. */
+            /** @description Marshmail password; generated and returned once as temporaryPassword when omitted. */
             password?: string;
         };
         AdminCreatedUser: {
@@ -1360,7 +1360,7 @@ export interface components {
             disabled?: boolean;
             displayName?: string;
             isAdmin?: boolean;
-            /** @description New Silo password (mode local); signs the user out everywhere. */
+            /** @description New Marshmail password (mode local); signs the user out everywhere. */
             password?: string;
         };
         AdminUser: {
@@ -1569,7 +1569,7 @@ export interface components {
             lastSend: components["schemas"]["LastSend"];
             /** @example m_4k2 */
             messageId: string;
-            /** @description The copy in the server's Drafts folder was changed or removed by another program since Silo saved it. */
+            /** @description The copy in the server's Drafts folder was changed or removed by another program since Marshmail saved it. */
             serverChanged: boolean;
             subject: string;
             /**
@@ -1709,7 +1709,7 @@ export interface components {
             /** @example f_3 */
             id: string;
             /**
-             * @description Manual role; wins over SPECIAL-USE and names. One folder per role. snoozed: the folder of snoozed mail (Silo creates Snoozed on the first snooze when no folder has the role).
+             * @description Manual role; wins over SPECIAL-USE and names. One folder per role. snoozed: the folder of snoozed mail (Marshmail creates Snoozed on the first snooze when no folder has the role).
              * @enum {string}
              */
             role?: "sent" | "drafts" | "trash" | "junk" | "archive" | "all" | "snoozed" | "user";
@@ -1746,7 +1746,7 @@ export interface components {
              */
             id: string;
             /**
-             * @description User labels only: mirrored when the label is an IMAP keyword on the server, local_only when the server keeps no keywords (or rejected them), partial when it is a keyword except in the folders of localOnlyFolders (the 26 keywords of a Dovecot maildir folder are taken): there it lives only in Silo.
+             * @description User labels only: mirrored when the label is an IMAP keyword on the server, local_only when the server keeps no keywords (or rejected them), partial when it is a keyword except in the folders of localOnlyFolders (the 26 keywords of a Dovecot maildir folder are taken): there it lives only in Marshmail.
              * @enum {string|null}
              */
             keywordState: "mirrored" | "local_only" | "partial" | null;
@@ -1795,7 +1795,7 @@ export interface components {
         LoginInputBody: {
             /** @description Kind of session to open; a browser cookie session when omitted. */
             client?: components["schemas"]["LoginClient"];
-            /** @description Mailbox address (or local part, per SILO_DEFAULT_LOGIN_FORMAT). */
+            /** @description Mailbox address (or local part, per MARSHMAIL_DEFAULT_LOGIN_FORMAT). */
             email: string;
             password: string;
             /** @description Mode local: 6-digit TOTP code or a backup code, for users with TOTP enabled (send it after a 401 totp_required). */
@@ -1878,27 +1878,27 @@ export interface components {
              */
             apiVersion: string;
             /**
-             * @description How users sign in: with their mailbox credentials (imap) or Silo accounts (local).
+             * @description How users sign in: with their mailbox credentials (imap) or Marshmail accounts (local).
              * @enum {string}
              */
             authMode: "imap" | "local";
             /**
              * Format: int64
-             * @description Limit in bytes of one upload and of a sent message with its attachments (SILO_MAX_ATTACHMENT_BYTES); larger ones are 413 upload_too_large / message_too_large.
+             * @description Limit in bytes of one upload and of a sent message with its attachments (MARSHMAIL_MAX_ATTACHMENT_BYTES); larger ones are 413 upload_too_large / message_too_large.
              * @example 26214400
              */
             maxAttachmentBytes: number;
             /**
-             * @description Oldest silo-web release this server supports.
+             * @description Oldest marshmail-web release this server supports.
              * @example 0.3.0
              */
             minWebVersion: string;
-            /** @description OAuth2 providers configured on the instance (google, microsoft): silo-web offers "Sign in with ..." for them (POST /oauth/{provider}/start). Empty when none. */
+            /** @description OAuth2 providers configured on the instance (google, microsoft): marshmail-web offers "Sign in with ..." for them (POST /oauth/{provider}/start). Empty when none. */
             oauthProviders: string[] | null;
             /** @description Push notifications for native clients. */
             push: components["schemas"]["PushMeta"];
             /**
-             * @description Version of silo-server.
+             * @description Version of marshmail-server.
              * @example 0.3.0
              */
             serverVersion: string;
@@ -1916,7 +1916,7 @@ export interface components {
              */
             accountId?: string;
             /**
-             * @description Path of silo-web the browser returns to after the callback (default /); a relative path starting with a single /.
+             * @description Path of marshmail-web the browser returns to after the callback (default /); a relative path starting with a single /.
              * @example /settings/accounts
              */
             returnTo?: string;
@@ -1995,7 +1995,7 @@ export interface components {
             field?: "to" | "cc" | "bcc";
             /**
              * Format: int64
-             * @description upload_too_large, message_too_large: the limit in bytes (SILO_MAX_ATTACHMENT_BYTES).
+             * @description upload_too_large, message_too_large: the limit in bytes (MARSHMAIL_MAX_ATTACHMENT_BYTES).
              */
             limit?: number;
             /**
@@ -2023,7 +2023,7 @@ export interface components {
             steps: components["schemas"]["Step"][] | null;
         };
         PushMeta: {
-            /** @description Push providers accepted by POST /devices (expo); empty when push is switched off (SILO_PUSH_ENABLED=false): clients hide the feature. */
+            /** @description Push providers accepted by POST /devices (expo); empty when push is switched off (MARSHMAIL_PUSH_ENABLED=false): clients hide the feature. */
             providers: string[] | null;
         };
         PutFoldersInputBody: {
@@ -2105,7 +2105,7 @@ export interface components {
         };
         SessionBody: {
             accounts: components["schemas"]["Account"][] | null;
-            /** @description Send as X-Silo-CSRF on every mutating request (cookie sessions only). */
+            /** @description Send as X-Marshmail-CSRF on every mutating request (cookie sessions only). */
             csrfToken: string;
             settings: components["schemas"]["Settings"];
             /** @description Bearer token of a session opened with client.kind=bearer; returned once, by POST /session only. */
@@ -2152,7 +2152,7 @@ export interface components {
             language: "en" | "pl";
             signature: string;
             /**
-             * @description Colour theme of the silo-web client; other clients may ignore it. default until the user chooses one.
+             * @description Colour theme of the marshmail-web client; other clients may ignore it. default until the user chooses one.
              * @enum {string}
              */
             theme: "default" | "dark" | "soft-gray" | "blue" | "lavender" | "rose" | "mint" | "seafoam";
@@ -2193,7 +2193,7 @@ export interface components {
             /** @description HTML, at most 32 KiB (else 422 invalid_setting); stored sanitized like message HTML. */
             signature?: string;
             /**
-             * @description Colour theme of silo-web: default, dark, soft-gray, blue, lavender, rose, mint or seafoam; else 422 invalid_setting.
+             * @description Colour theme of marshmail-web: default, dark, soft-gray, blue, lavender, rose, mint or seafoam; else 422 invalid_setting.
              * @example dark
              */
             theme?: string;
@@ -2315,7 +2315,7 @@ export interface components {
         TOTPSetupBody: {
             /**
              * @description otpauth:// URI to show as a QR code.
-             * @example otpauth://totp/Silo:ala@example.com?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP&issuer=Silo&algorithm=SHA1&digits=6&period=30
+             * @example otpauth://totp/Marshmail:ala@example.com?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP&issuer=Marshmail&algorithm=SHA1&digits=6&period=30
              */
             otpauthUrl: string;
             /**
@@ -2448,7 +2448,7 @@ export interface components {
         UploadInfo: {
             /**
              * @description Content-ID of an inline upload, generated by the server (without <>): put it in the HTML as <img src="cid:<cid>">. null for other uploads.
-             * @example 5f0c1e2d9a8b4c7d6e5f4a3b2c1d0e9f@silo
+             * @example 5f0c1e2d9a8b4c7d6e5f4a3b2c1d0e9f@marshmail
              */
             cid: string | null;
             /** @example application/pdf */
@@ -4145,7 +4145,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path?: never;
             cookie?: never;
@@ -4225,7 +4225,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 id: string;
@@ -4294,7 +4294,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 id: string;
@@ -4385,7 +4385,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 id: string;
@@ -4452,7 +4452,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 id: string;
@@ -4563,7 +4563,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description A Server-Sent Events stream. Each event has id (sequence number), event (type) and data (JSON); types: message.new, thread.updated (draftId and draftCount as in the thread list), thread.deleted, thread.merged, label.counts, label.changed, operation.failed, filter.applied ({filterId, accountId, messages, threads}: POST /filters/{id}/apply is done), settings.updated ({updatedAt}: reload GET /settings), account.status, account.sync_progress, account.error, resync, session.expired (the session was signed out, revoked, expired or its user disabled: the stream ends; sign in again), stream.limit ({retryAfter}: too many open streams of the user, the stream ends; fall back to /events/poll). Events caused by a request that carried X-Silo-Client have origin set to that id. */
+            /** @description A Server-Sent Events stream. Each event has id (sequence number), event (type) and data (JSON); types: message.new, thread.updated (draftId and draftCount as in the thread list), thread.deleted, thread.merged, label.counts, label.changed, operation.failed, filter.applied ({filterId, accountId, messages, threads}: POST /filters/{id}/apply is done), settings.updated ({updatedAt}: reload GET /settings), account.status, account.sync_progress, account.error, resync, session.expired (the session was signed out, revoked, expired or its user disabled: the stream ends; sign in again), stream.limit ({retryAfter}: too many open streams of the user, the stream ends; fall back to /events/poll). Events caused by a request that carried X-Marshmail-Client have origin set to that id. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -4803,7 +4803,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Client id, echoed as origin in the events it causes. */
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 /** @description f_ id of the filter. */
@@ -4946,7 +4946,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Client id, echoed as origin in the events it causes. */
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 /** @description f_ id of the filter. */
@@ -5015,7 +5015,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Client id, echoed as origin in the events it causes. */
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 /** @description f_ id of the filter. */
@@ -5144,7 +5144,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path?: never;
             cookie?: never;
@@ -5236,7 +5236,7 @@ export interface operations {
                 accountId?: string;
             };
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 id: string;
@@ -5324,7 +5324,7 @@ export interface operations {
                 accountId?: string;
             };
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 id: string;
@@ -5475,7 +5475,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Client id, echoed as origin in the events it causes. */
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path?: never;
             cookie?: never;
@@ -5728,7 +5728,7 @@ export interface operations {
                 provider: string;
             };
             cookie?: {
-                silo_oauth_state?: string;
+                marshmail_oauth_state?: string;
             };
         };
         requestBody?: never;
@@ -5859,7 +5859,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Client id, echoed as origin in the events it causes. */
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 /** @description operationId returned by a modify, trash, untrash, delete or undo request. */
@@ -5938,7 +5938,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 id: string;
@@ -6620,7 +6620,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Client id, echoed as origin in settings.updated. */
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path?: never;
             cookie?: never;
@@ -6824,7 +6824,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path?: never;
             cookie?: never;
@@ -6905,7 +6905,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Client id, echoed as origin in the events it causes. */
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path?: never;
             cookie?: never;
@@ -6985,7 +6985,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path?: never;
             cookie?: never;
@@ -7065,7 +7065,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path?: never;
             cookie?: never;
@@ -7204,7 +7204,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Client id, echoed as origin in the events it causes. */
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 /** @description t_ id of the thread. */
@@ -7297,7 +7297,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Client id, echoed as origin in the events it causes. */
-                "X-Silo-Client"?: string;
+                "X-Marshmail-Client"?: string;
             };
             path: {
                 /** @description t_ id of the thread. */

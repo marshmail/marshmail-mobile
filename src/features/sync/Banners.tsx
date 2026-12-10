@@ -83,7 +83,7 @@ function AccountErrorBanner() {
 }
 
 /**
- * Silo itself does not answer (the event stream and /meta fail), as silo-web's OfflineBanner. The
+ * Marshmail itself does not answer (the event stream and /meta fail), as marshmail-web's OfflineBanner. The
  * cached mail stays readable; the stream keeps reconnecting. Nothing is shown while polling.
  */
 function OfflineBanner() {
@@ -94,7 +94,7 @@ function OfflineBanner() {
     <Banner
       testID="banner-offline"
       icon="server-network-off"
-      text={t.siloOffline}
+      text={t.marshmailOffline}
       background={theme.colors.surfaceContainerHigh}
       color={theme.colors.onSurface}
     />

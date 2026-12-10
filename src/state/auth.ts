@@ -5,7 +5,7 @@ export type AuthStatus = "loading" | "signedOut" | "signedIn";
 
 type AuthState = {
   status: AuthStatus;
-  /** Origin of the Silo instance, e.g. https://mail.example.com (without /api/v1). */
+  /** Origin of the Marshmail instance, e.g. https://mail.example.com (without /api/v1). */
   serverUrl: string | null;
   /**
    * Bearer token cached in memory. Only the API layer (src/api) reads it; screens need `status`

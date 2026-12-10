@@ -15,7 +15,7 @@ export type SystemView = {
   icon: IconName;
   /** Counter shown in the drawer, as in Gmail. */
   count?: "unread" | "total";
-  /** Listed under "More" in silo-web; the mobile drawer shows every view, like Gmail. */
+  /** Listed under "More" in marshmail-web; the mobile drawer shows every view, like Gmail. */
   more?: boolean;
 };
 
@@ -42,7 +42,7 @@ function view(
 }
 
 /**
- * System labels of plan 5.5 as drawer entries (port of silo-web's lib/labels.ts), in the order of
+ * System labels of plan 5.5 as drawer entries (port of marshmail-web's lib/labels.ts), in the order of
  * the Gmail app's drawer; Archive (not a Gmail view) comes last.
  */
 export const SYSTEM_VIEWS: SystemView[] = [
@@ -93,7 +93,7 @@ export function isListed(l: Label): boolean {
   return l.showInList === "show" || (l.showInList === "show_if_unread" && l.threadsUnread > 0);
 }
 
-/** Labels as a tree by parentId, depth-first, siblings by position then name (silo-web's order). */
+/** Labels as a tree by parentId, depth-first, siblings by position then name (marshmail-web's order). */
 export function labelTree(labels: Label[]): { label: Label; depth: number }[] {
   const ids = new Set(labels.map((l) => l.id));
   const children = new Map<string | null, Label[]>();

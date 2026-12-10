@@ -4,7 +4,7 @@ const { TestEnvironment } = require("jest-expo/src/preset/nativeEnvironment");
 // jest.polyfills.js).
 const NODE_FETCH = ["fetch", "Request", "Response", "Headers", "FormData"];
 
-class SiloTestEnvironment extends TestEnvironment {
+class MarshmailTestEnvironment extends TestEnvironment {
   constructor(config, context) {
     super(config, context);
     this.global.__nodeFetch = Object.fromEntries(
@@ -13,5 +13,5 @@ class SiloTestEnvironment extends TestEnvironment {
   }
 }
 
-module.exports = SiloTestEnvironment;
-module.exports.TestEnvironment = SiloTestEnvironment;
+module.exports = MarshmailTestEnvironment;
+module.exports.TestEnvironment = MarshmailTestEnvironment;

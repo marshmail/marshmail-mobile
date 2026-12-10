@@ -1,7 +1,7 @@
 # Google Play listing
 
 What the publisher enters in the [Play Console](https://play.google.com/console) for the first
-release of `dev.silopost.mobile`, with the reason for each answer. The store texts and graphics live
+release of `dev.marshmail.mobile`, with the reason for each answer. The store texts and graphics live
 in the standard fastlane layout (read by fastlane supply, Gradle Play Publisher and F-Droid), so
 they can be pasted by hand now and uploaded by a tool later:
 
@@ -31,9 +31,9 @@ decisions and what to re-check.
 
 **Open decisions (the publisher's call)**
 
-- **Store name.** The listing title is "Silopost: self-hosted mail" / "Silopost: poczta
+- **Store name.** The listing title is "Marshmail: self-hosted mail" / "Marshmail: poczta
   self-hosted" (`fastlane/metadata/android/*/title.txt`), while the app label on the device is
-  "Silo" (`name` in `app.config.js`). Keep both or align them.
+  "Marshmail" (`name` in `app.config.js`). Keep both or align them.
 - **Data safety declaration.** The conservative variant (mail content, files and so on declared as
   collected, not shared; recommended) or device IDs only. See
   [Judgment calls and the alternatives](#judgment-calls-and-the-alternatives).
@@ -52,8 +52,8 @@ decisions and what to re-check.
   `src/screens/AboutScreen.tsx`) points at that file on GitHub `main`, so it works only once the
   file is pushed there.
 - Provide the upload keystore (kept outside the repository) and the build variables:
-  `SILO_UPLOAD_KEYSTORE`, `SILO_UPLOAD_KEYSTORE_PASSWORD`, optionally `SILO_UPLOAD_KEY_ALIAS`;
-  without `SILO_GOOGLE_SERVICES_JSON` and `SILO_EAS_PROJECT_ID` the build has no push
+  `MARSHMAIL_UPLOAD_KEYSTORE`, `MARSHMAIL_UPLOAD_KEYSTORE_PASSWORD`, optionally `MARSHMAIL_UPLOAD_KEY_ALIAS`;
+  without `MARSHMAIL_GOOGLE_SERVICES_JSON` and `MARSHMAIL_EAS_PROJECT_ID` the build has no push
   (`scripts/build-aab.mjs`).
 - Set up the public HTTPS demo server with a test mailbox for the reviewers
   ([App access](#app-access)); the review account must not need a second factor.
@@ -70,18 +70,18 @@ decisions and what to re-check.
 
 ## Store listing
 
-| Field             | Value                                                          | Why                                                                        |
-| ----------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Default language  | English (United States), `en-US`; translation Polish, `pl-PL`  | the app's UI languages                                                     |
-| App name          | `title.txt` (30 characters at most)                            | the launcher name stays "Silo"; Play allows a longer store name            |
-| Short description | `short_description.txt` (80 at most)                           |                                                                            |
-| Full description  | `full_description.txt` (4000 at most)                          | says in the first lines that the app needs the user's own Silopost server  |
-| App or game       | App                                                            |                                                                            |
-| Free or paid      | Free                                                           | no price, no in-app purchases (a free app cannot later be changed to paid) |
-| Category          | Communication                                                  | a mail client                                                              |
-| Contact e-mail    | `<CONTACT EMAIL>` (required, shown publicly)                   | the publisher's support address                                            |
-| Website           | `https://github.com/silopost/silo-mobile` (optional)           | the Silopost repositories name no project website or domain                |
-| Privacy policy    | `https://github.com/silopost/silo-mobile/blob/main/PRIVACY.md` | public, versioned with the code; replace it if the project gets a website  |
+| Field             | Value                                                                | Why                                                                        |
+| ----------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Default language  | English (United States), `en-US`; translation Polish, `pl-PL`        | the app's UI languages                                                     |
+| App name          | `title.txt` (30 characters at most)                                  | the launcher name stays "Marshmail"; Play allows a longer store name       |
+| Short description | `short_description.txt` (80 at most)                                 |                                                                            |
+| Full description  | `full_description.txt` (4000 at most)                                | says in the first lines that the app needs the user's own Marshmail server |
+| App or game       | App                                                                  |                                                                            |
+| Free or paid      | Free                                                                 | no price, no in-app purchases (a free app cannot later be changed to paid) |
+| Category          | Communication                                                        | a mail client                                                              |
+| Contact e-mail    | `<CONTACT EMAIL>` (required, shown publicly)                         | the publisher's support address                                            |
+| Website           | `https://github.com/marshmail/marshmail-mobile` (optional)           | the Marshmail repositories name no project website or domain               |
+| Privacy policy    | `https://github.com/marshmail/marshmail-mobile/blob/main/PRIVACY.md` | public, versioned with the code; replace it if the project gets a website  |
 
 The texts avoid ranking and price words ("best", "#1", "free", "new") and other companies'
 trademarks, as Play's [metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842)
@@ -103,26 +103,26 @@ Source: [Add preview assets](https://support.google.com/googleplay/android-devel
 
 ### Privacy policy
 
-`https://github.com/silopost/silo-mobile/blob/main/PRIVACY.md`. Fill in `<PUBLISHER NAME>`,
+`https://github.com/marshmail/marshmail-mobile/blob/main/PRIVACY.md`. Fill in `<PUBLISHER NAME>`,
 `<CONTACT EMAIL>` and `<EFFECTIVE DATE>` in `PRIVACY.md` and push it to `main` first: the page must
 be public and name the publisher. The app links the same URL from Settings → About the app →
 Privacy policy.
 
 ### App access
 
-**All or some functionality is restricted** – nothing works without signing in to a Silopost
+**All or some functionality is restricted** – nothing works without signing in to a Marshmail
 server. Add one set of instructions:
 
 ```text
-Name: Demo Silopost server
+Name: Demo Marshmail server
 
-The app is a mail client for a self-hosted Silopost server; it needs a server and a mailbox.
+The app is a mail client for a self-hosted Marshmail server; it needs a server and a mailbox.
 On the first screen ("Sign in"):
 1. Server address: replace the prefilled "https://" with <DEMO SERVER URL>
    (for example https://demo.example.org; a missing scheme is completed with https://).
 2. Email address: <TEST MAILBOX ADDRESS>
 3. Password: <TEST MAILBOX PASSWORD>
-4. Tap "Sign in". Below the server address the app shows "Silo · server <version>" once it reaches the server.
+4. Tap "Sign in". Below the server address the app shows "Marshmail · server <version>" once it reaches the server.
 No other codes or steps are needed. The mailbox contains sample conversations; you may send mail
 to <TEST MAILBOX ADDRESS> to see a new message arrive. New-mail notifications can be switched on in
 Settings > General settings > Inbox notifications.
@@ -133,11 +133,11 @@ What the demo server must offer, as the code requires it:
 - A public `https://` address with a certificate that Android trusts (the release build refuses
   `http://` and self-signed certificates); reachable from Google's review devices (no VPN, IP
   allowlist or basic auth in front of it), and kept up for the whole review and later re-reviews.
-- silo-server 0.3.0 or newer (bearer sign-in), with push enabled (`GET /api/v1/meta` lists
+- marshmail-server 0.3.0 or newer (bearer sign-in), with push enabled (`GET /api/v1/meta` lists
   `push.providers: ["expo"]`) if the reviewers should see notifications; the current release
-  (`silo.serverRef` in `package.json`) is best.
+  (`marshmail.serverRef` in `package.json`) is best.
 - A mailbox without two-factor sign-in (the app has no TOTP field yet) and with sample mail
-  (`scripts/seed-mail.sh` in the `silo` repository seeds the dev stack). The sign-in screen
+  (`scripts/seed-mail.sh` in the `marshmail` repository seeds the dev stack). The sign-in screen
   accepts the address in any of the forms `demo.example.org`, `https://demo.example.org/` or
   `https://demo.example.org/api/v1` (`src/lib/serverUrl.ts`).
 
@@ -217,22 +217,22 @@ section](https://support.google.com/googleplay/android-developer/answer/10787469
 
 What the code sends (details and sources in `PRIVACY.md`):
 
-| Recipient                                              | What                                                                                                                                                                                                     | When                                                                                                                                     |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| the user's Silopost server (address typed by the user) | mailbox address and password (sign-in), device name, random installation id, app version, mail and attachments, searches, settings, filters, labels, push token and chosen accounts                      | while the app is used; push data only after the user switches notifications on                                                           |
-| Google (Firebase Installations and Cloud Messaging)    | Firebase installation ID, FCM token, app version, Firebase user agent                                                                                                                                    | at every app start in a build with `google-services.json` (FCM auto-init is on by default and `FirebaseMessaging` is an eager component) |
-| Expo (`exp.host`)                                      | FCM token, package name, Expo project ID, expo-notifications' random installation id                                                                                                                     | when the user switches notifications on, and at each start while they are on                                                             |
-| Expo and Google, sent by the server                    | Expo push token, account, thread and message ids, count (a generic title only for app versions before notification content); the app then fetches sender, subject and snippet from the user's own server | for new Inbox mail, notifications on                                                                                                     |
-| hosts named in a message                               | the request for a remote image (IP address, time)                                                                                                                                                        | only after "Show images" or with "Always display external images"                                                                        |
+| Recipient                                               | What                                                                                                                                                                                                     | When                                                                                                                                     |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| the user's Marshmail server (address typed by the user) | mailbox address and password (sign-in), device name, random installation id, app version, mail and attachments, searches, settings, filters, labels, push token and chosen accounts                      | while the app is used; push data only after the user switches notifications on                                                           |
+| Google (Firebase Installations and Cloud Messaging)     | Firebase installation ID, FCM token, app version, Firebase user agent                                                                                                                                    | at every app start in a build with `google-services.json` (FCM auto-init is on by default and `FirebaseMessaging` is an eager component) |
+| Expo (`exp.host`)                                       | FCM token, package name, Expo project ID, expo-notifications' random installation id                                                                                                                     | when the user switches notifications on, and at each start while they are on                                                             |
+| Expo and Google, sent by the server                     | Expo push token, account, thread and message ids, count (a generic title only for app versions before notification content); the app then fetches sender, subject and snippet from the user's own server | for new Inbox mail, notifications on                                                                                                     |
+| hosts named in a message                                | the request for a remote image (IP address, time)                                                                                                                                                        | only after "Show images" or with "Always display external images"                                                                        |
 
 ### Recommended answers
 
-| Question                                                              | Answer                                                                                                          | Why                                                                                                                                                                                                                                                                 |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Does your app collect or share any of the required user data types?   | **Yes**                                                                                                         | the Firebase installation ID leaves the device at every start; mail goes to the user's server                                                                                                                                                                       |
-| Is all of the user data collected by your app encrypted in transit?   | **Yes**                                                                                                         | the release build allows no cleartext traffic (no `usesCleartextTraffic`, target SDK 36), Firebase and Expo use HTTPS                                                                                                                                               |
-| Which account creation methods does your app support?                 | **My app does not allow users to create an account**                                                            | the app signs in to a mailbox that already exists on a server the user runs; it neither creates accounts nor links to a sign-up flow, so the [account deletion requirement](https://support.google.com/googleplay/android-developer/answer/13327111) does not apply |
-| Do you provide a way for users to request that their data is deleted? | **Yes**, URL `https://github.com/silopost/silo-mobile/blob/main/PRIVACY.md#your-choices-and-deleting-your-data` | sign-out and the notification switch delete the device registration; data on the server is the server operator's; the publisher holds none                                                                                                                          |
+| Question                                                              | Answer                                                                                                                | Why                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Does your app collect or share any of the required user data types?   | **Yes**                                                                                                               | the Firebase installation ID leaves the device at every start; mail goes to the user's server                                                                                                                                                                       |
+| Is all of the user data collected by your app encrypted in transit?   | **Yes**                                                                                                               | the release build allows no cleartext traffic (no `usesCleartextTraffic`, target SDK 36), Firebase and Expo use HTTPS                                                                                                                                               |
+| Which account creation methods does your app support?                 | **My app does not allow users to create an account**                                                                  | the app signs in to a mailbox that already exists on a server the user runs; it neither creates accounts nor links to a sign-up flow, so the [account deletion requirement](https://support.google.com/googleplay/android-developer/answer/13327111) does not apply |
+| Do you provide a way for users to request that their data is deleted? | **Yes**, URL `https://github.com/marshmail/marshmail-mobile/blob/main/PRIVACY.md#your-choices-and-deleting-your-data` | sign-out and the notification switch delete the device registration; data on the server is the server operator's; the publisher holds none                                                                                                                          |
 
 Data types: each **Collected: yes, Shared: no, Processed ephemerally: no**. "Shared: no" because the
 user's server is a destination the user chose and typed in (a user-initiated transfer), and Google
@@ -283,16 +283,16 @@ From the merged release manifest
 build of 2026-11-26 with the Firebase configuration; check it again after adding a native
 dependency):
 
-| Permission                                                     | Reason                                                                                                |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `android.permission.INTERNET`                                  | the user's Silopost server; Expo and FCM for notifications                                            |
-| `android.permission.ACCESS_NETWORK_STATE`                      | online/offline detection (`@react-native-community/netinfo`) to reconnect the event stream            |
-| `android.permission.ACCESS_WIFI_STATE`                         | declared by NetInfo for the connection type; the app reads no SSID and requests no location           |
-| `android.permission.VIBRATE`                                   | haptic feedback (`expo-haptics`, swipe threshold) and notification vibration                          |
-| `android.permission.POST_NOTIFICATIONS`                        | new-mail notifications; asked at runtime on Android 13+ only when the user switches them on           |
-| `android.permission.WAKE_LOCK`                                 | FCM message delivery (Firebase Messaging)                                                             |
-| `com.google.android.c2dm.permission.RECEIVE`                   | receiving FCM messages (Firebase Messaging)                                                           |
-| `dev.silopost.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX core's internal signature permission for receivers registered at runtime; not shown to users |
+| Permission                                                      | Reason                                                                                                |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `android.permission.INTERNET`                                   | the user's Marshmail server; Expo and FCM for notifications                                           |
+| `android.permission.ACCESS_NETWORK_STATE`                       | online/offline detection (`@react-native-community/netinfo`) to reconnect the event stream            |
+| `android.permission.ACCESS_WIFI_STATE`                          | declared by NetInfo for the connection type; the app reads no SSID and requests no location           |
+| `android.permission.VIBRATE`                                    | haptic feedback (`expo-haptics`, swipe threshold) and notification vibration                          |
+| `android.permission.POST_NOTIFICATIONS`                         | new-mail notifications; asked at runtime on Android 13+ only when the user switches them on           |
+| `android.permission.WAKE_LOCK`                                  | FCM message delivery (Firebase Messaging)                                                             |
+| `com.google.android.c2dm.permission.RECEIVE`                    | receiving FCM messages (Firebase Messaging)                                                           |
+| `dev.marshmail.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX core's internal signature permission for receivers registered at runtime; not shown to users |
 
 None is a sensitive or restricted permission that needs a Play declaration form. Permissions that
 libraries declare but no feature uses (camera, microphone, storage, overlay, biometrics, boot,

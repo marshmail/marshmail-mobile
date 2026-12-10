@@ -9,7 +9,7 @@ import { t } from "../../lib/i18n";
 import { MIN_TOUCH, useAppTheme } from "../../lib/theme";
 import { toast } from "../../state/toasts";
 
-/** Wait after the last key before asking for suggestions (as silo-web). */
+/** Wait after the last key before asking for suggestions (as marshmail-web). */
 export const SUGGEST_DEBOUNCE_MS = 150;
 
 /** Icon of a suggestion by its kind: clock, contact, label, operator. */

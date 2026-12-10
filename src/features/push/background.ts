@@ -14,7 +14,7 @@ import { handleRemotePush } from "./present";
  * is first imported, which the entry (index.ts) does before anything else: a process started for
  * the task has no screen that would import it later.
  */
-export const MAIL_PUSH_TASK = "silo-mail-push";
+export const MAIL_PUSH_TASK = "marshmail-mail-push";
 
 TaskManager.defineTask<Notifications.NotificationTaskPayload>(MAIL_PUSH_TASK, async ({ data }) => {
   try {

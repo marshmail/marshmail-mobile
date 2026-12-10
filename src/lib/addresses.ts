@@ -23,7 +23,7 @@ function parseOne(raw: string): Address | null {
   return { name: "", email: s.replace(/^mailto:/i, "") };
 }
 
-/** Port of silo-web. Splits typed or pasted text into addresses at commas, semicolons and line breaks. */
+/** Port of marshmail-web. Splits typed or pasted text into addresses at commas, semicolons and line breaks. */
 export function parseAddresses(text: string): Address[] {
   const parts: string[] = [];
   let current = "";

@@ -18,7 +18,7 @@ import {
   type Snapshot,
 } from "./cache";
 
-/** Actions on threads, named as silo-web's, plus "Przenieś do" of the Gmail app. */
+/** Actions on threads, named as marshmail-web's, plus "Przenieś do" of the Gmail app. */
 export type ThreadAction =
   | "archive"
   | "inbox"
@@ -116,7 +116,7 @@ function archiveSpec(qc: QueryClient, accountId: string, viewLabelId: string | u
   return { endpoint: "modify", add: [], remove, message: t.done.archive };
 }
 
-/** What an action sends and how it is shown (the mapping of plan 4.4 and silo-web). */
+/** What an action sends and how it is shown (the mapping of plan 4.4 and marshmail-web). */
 export function specFor(qc: QueryClient, input: ThreadActionInput): Spec {
   const { accountId } = input;
   switch (input.action) {

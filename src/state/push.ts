@@ -22,7 +22,7 @@ export const defaultPush: PushState = { enabled: false, accountIds: null, device
  */
 export const usePush = create<PushState>()(
   persist(() => ({ ...defaultPush }), {
-    name: "silo.push",
+    name: "marshmail.push",
     version: 1,
     storage: createJSONStorage(() => AsyncStorage),
   }),

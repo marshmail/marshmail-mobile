@@ -1,10 +1,10 @@
 import * as SecureStore from "expo-secure-store";
 
-// Everything silo-mobile persists lives in the system's secure store (Android Keystore / iOS
+// Everything marshmail-mobile persists lives in the system's secure store (Android Keystore / iOS
 // Keychain): the bearer token is equivalent to the mailbox password for up to a year (ADR 0007).
-const KEY_TOKEN = "silo.token";
-const KEY_SERVER_URL = "silo.serverUrl";
-const KEY_INSTALLATION_ID = "silo.installationId";
+const KEY_TOKEN = "marshmail.token";
+const KEY_SERVER_URL = "marshmail.serverUrl";
+const KEY_INSTALLATION_ID = "marshmail.installationId";
 
 export type StoredCredentials = { serverUrl: string | null; token: string | null };
 
@@ -27,7 +27,7 @@ export async function deleteToken(): Promise<void> {
 }
 
 function randomId(): string {
-  // Not a secret: it only tells the requests of this installation apart (X-Silo-Client).
+  // Not a secret: it only tells the requests of this installation apart (X-Marshmail-Client).
   let id = "";
   while (id.length < 8) id += Math.random().toString(36).slice(2);
   return id.slice(0, 8);

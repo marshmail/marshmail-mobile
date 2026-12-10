@@ -8,7 +8,7 @@ import { useAppTheme } from "../../lib/theme";
 export const PENDING_DELAY_MS = 3000;
 
 /**
- * Clock shown when a thread's operation waits for write-back longer than 3 s (port of silo-web);
+ * Clock shown when a thread's operation waits for write-back longer than 3 s (port of marshmail-web);
  * the typical quick write-back shows nothing. The timer only delays the display: whether the
  * operation is pending is the server's `pendingSync`.
  */

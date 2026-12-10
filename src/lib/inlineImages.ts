@@ -9,7 +9,7 @@ import type { UploadInfo } from "../api/types";
  * exact strings the app put in.
  */
 
-/** The URL silo-web's editor shows an inline upload with (its bodyJson keeps it, with `cid`). */
+/** The URL marshmail-web's editor shows an inline upload with (its bodyJson keeps it, with `cid`). */
 export const inlineUploadUrl = (id: string) =>
   `/api/v1/attachments/${encodeURIComponent(id)}?inline=1`;
 
@@ -55,7 +55,7 @@ function mapImages(
 
 /**
  * Editor JSON → bodyJson of PUT /drafts/{id}: a preview becomes the upload's URL with its `cid`,
- * the form silo-web's editor keeps, so the draft opens there with its pictures; no data URI is
+ * the form marshmail-web's editor keeps, so the draft opens there with its pictures; no data URI is
  * stored in the draft.
  */
 export function toServerJson(

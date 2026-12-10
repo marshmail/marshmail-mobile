@@ -31,7 +31,7 @@ export function useUpdateAccount(id: string) {
 }
 
 /**
- * DELETE /accounts/{id}: removes the account and its cache from Silo (the mailbox stays). The
+ * DELETE /accounts/{id}: removes the account and its cache from Marshmail (the mailbox stays). The
  * queries of the account are dropped, the session refetched.
  */
 export function useDeleteAccount() {

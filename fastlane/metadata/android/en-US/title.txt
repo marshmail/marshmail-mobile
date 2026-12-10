@@ -1,1 +1,1 @@
-Silopost: self-hosted mail
+Marshmail: self-hosted mail

@@ -39,13 +39,13 @@ describe("sync banners", () => {
     expect(screen.queryByTestId("banner-initial-sync")).toBeNull();
   });
 
-  it("tells when Silo itself is unreachable, and nothing while polling", async () => {
+  it("tells when Marshmail itself is unreachable, and nothing while polling", async () => {
     serveStatus(syncStatus({}));
     await renderApp("/u/0/inbox");
     await screen.findByText("Brak wiadomości w Odebranych");
 
     await act(async () => setConnection("offline"));
-    expect(screen.getByText("Brak połączenia z Silo. Ponawiam…")).toBeOnTheScreen();
+    expect(screen.getByText("Brak połączenia z Marshmail. Ponawiam…")).toBeOnTheScreen();
 
     await act(async () => setConnection("polling"));
     expect(screen.queryByTestId("banner-offline")).toBeNull();

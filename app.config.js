@@ -6,8 +6,8 @@ const { resolve } = require("node:path");
  * values of the publisher's own Firebase and Expo projects, passed as environment variables so no
  * credentials live in the repository (README, "Push notifications"):
  *
- * - SILO_GOOGLE_SERVICES_JSON: path to google-services.json (Firebase Cloud Messaging on Android),
- * - SILO_EAS_PROJECT_ID: the Expo project id that Expo push tokens are issued for.
+ * - MARSHMAIL_GOOGLE_SERVICES_JSON: path to google-services.json (Firebase Cloud Messaging on Android),
+ * - MARSHMAIL_EAS_PROJECT_ID: the Expo project id that Expo push tokens are issued for.
  *
  * Without them the app builds and runs as before; the notifications setting says the build has no
  * push configuration (src/features/push/config.ts reads `extra`).
@@ -18,33 +18,33 @@ function env(name) {
 }
 
 function googleServicesFile() {
-  const value = env("SILO_GOOGLE_SERVICES_JSON");
+  const value = env("MARSHMAIL_GOOGLE_SERVICES_JSON");
   if (!value) return undefined;
   const file = resolve(value);
   if (!existsSync(file)) {
-    throw new Error(`SILO_GOOGLE_SERVICES_JSON points to a missing file: ${file}`);
+    throw new Error(`MARSHMAIL_GOOGLE_SERVICES_JSON points to a missing file: ${file}`);
   }
   return file;
 }
 
 const googleServices = googleServicesFile();
-const projectId = env("SILO_EAS_PROJECT_ID");
+const projectId = env("MARSHMAIL_EAS_PROJECT_ID");
 
 /** @type {import("expo/config").ExpoConfig} */
 const config = {
-  name: "Silo",
-  slug: "silo-mobile",
+  name: "Marshmail",
+  slug: "marshmail-mobile",
   version: "0.1.0",
-  scheme: "silopost",
+  scheme: "marshmail",
   orientation: "portrait",
   icon: "./assets/icon.png",
   userInterfaceStyle: "automatic",
   ios: {
     supportsTablet: true,
-    bundleIdentifier: "dev.silopost.mobile",
+    bundleIdentifier: "dev.marshmail.mobile",
   },
   android: {
-    package: "dev.silopost.mobile",
+    package: "dev.marshmail.mobile",
     // Google Play accepts an upload only with a higher versionCode than every earlier one: bump it
     // for each bundle sent to Play (README, "Building for production").
     versionCode: 1,

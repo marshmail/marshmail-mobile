@@ -1,7 +1,7 @@
 /**
- * Label colours (background, text) like Gmail's palette (plan 3.7), the same pairs as silo-web's
+ * Label colours (background, text) like Gmail's palette (plan 3.7), the same pairs as marshmail-web's
  * lib/labelColors.ts. Presentation only: the server stores whatever pair it is given and the
- * contract has no palette (see docs/NOTES-FOR-SILO.md).
+ * contract has no palette (see docs/NOTES-FOR-MARSHMAIL.md).
  */
 export const LABEL_COLORS: { bg: string; text: string }[] = [
   { bg: "#fb4c2f", text: "#ffffff" },

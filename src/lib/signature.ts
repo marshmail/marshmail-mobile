@@ -10,7 +10,7 @@ const entities: Record<string, string> = {
 /**
  * The signature of the settings (HTML, sanitised by the server) as plain text for the mobile text
  * field: line breaks and block ends become new lines, other tags are dropped. Presentation only;
- * formatting made in silo-web's editor is not kept when the signature is saved from here.
+ * formatting made in marshmail-web's editor is not kept when the signature is saved from here.
  */
 export function signatureToText(html: string): string {
   return html

@@ -1,6 +1,6 @@
 import { INBOX_SLUG } from "../../lib/labels";
 
-/** The most messages a push names (silo-server push.MaxNotifiedMessages). */
+/** The most messages a push names (marshmail-server push.MaxNotifiedMessages). */
 export const MAX_NOTIFIED_MESSAGES = 5;
 
 /**

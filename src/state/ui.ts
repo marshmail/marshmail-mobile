@@ -51,7 +51,7 @@ export const defaultUi: UiState = {
  */
 export const useUi = create<UiState>()(
   persist(() => ({ ...defaultUi }), {
-    name: "silo.ui",
+    name: "marshmail.ui",
     version: 1,
     storage: createJSONStorage(() => AsyncStorage),
   }),

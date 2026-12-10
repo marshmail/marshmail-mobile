@@ -39,7 +39,7 @@ let sessions: SessionInfo[];
 
 beforeEach(() => {
   resetAuth();
-  secureStore().set("silo.token", "tok_1");
+  secureStore().set("marshmail.token", "tok_1");
   useAuth.setState({ status: "signedIn", serverUrl: SERVER_URL, token: "tok_1" });
   sessions = [phone, browser];
   server.use(http.get(`${API}/sessions`, () => HttpResponse.json({ sessions })));
@@ -87,7 +87,7 @@ describe("SessionsScreen", () => {
     await fireEvent.press(await screen.findByRole("button", { name: "Wyloguj się" }));
 
     await waitFor(() => expect(useAuth.getState().status).toBe("signedOut"));
-    expect(secureStore().has("silo.token")).toBe(false);
+    expect(secureStore().has("marshmail.token")).toBe(false);
   });
 
   it("signs out everywhere: DELETE per other session, then this one", async () => {

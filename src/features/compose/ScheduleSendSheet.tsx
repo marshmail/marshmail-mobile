@@ -23,7 +23,7 @@ function at(now: Date, days: number, hour: number): Date {
 
 /**
  * Gmail's suggestions of "Zaplanuj wysyłkę": tomorrow 8:00 and 13:00, next Monday 8:00, on the
- * device's clock. Only proposals: the contract has no send presets (silo-web borrows the snooze
+ * device's clock. Only proposals: the contract has no send presets (marshmail-web borrows the snooze
  * presets), and the server validates and keeps the time.
  */
 export function schedulePresets(now = new Date()): Preset[] {

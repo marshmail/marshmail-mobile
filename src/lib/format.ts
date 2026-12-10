@@ -6,7 +6,7 @@ import { dateFnsLocale, getLocale, intlLocale, t } from "./i18n";
 export const ME = "me";
 
 /**
- * Drawer counter as in the Gmail app: the number up to 99, "99+" above. (silo-web prints the full
+ * Drawer counter as in the Gmail app: the number up to 99, "99+" above. (marshmail-web prints the full
  * number with Polish grouping; a phone drawer has no room for it.)
  */
 export function formatCount(n: number): string {
@@ -20,7 +20,7 @@ export function initial(a: { email: string; name?: string | null }): string {
 
 const AVATAR_COLORS = ["#1a73e8", "#d93025", "#188038", "#e37400", "#a142f4", "#007b83", "#c5221f"];
 
-/** Background of an avatar, deterministic per address (same palette and hash as silo-web). */
+/** Background of an avatar, deterministic per address (same palette and hash as marshmail-web). */
 export function avatarColor(email: string): string {
   let h = 0;
   for (const ch of email) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -69,7 +69,7 @@ export function formatFullDate(iso: string): string {
   return Number.isNaN(d.getTime()) ? iso : pattern(d, "full");
 }
 
-/** Size of an attachment: "512 B", "18 KB", "2.4 MB" / "2,4 MB" (as silo-web). */
+/** Size of an attachment: "512 B", "18 KB", "2.4 MB" / "2,4 MB" (as marshmail-web). */
 export function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
@@ -89,7 +89,7 @@ function shortName(p: Participant): string {
 }
 
 /**
- * Senders of a row (port of silo-web): the full name of a single participant, short names of up
+ * Senders of a row (port of marshmail-web): the full name of a single participant, short names of up
  * to three otherwise (the first and the last two of a longer list).
  */
 export function participantNames(list: Participant[]): { name: string; unread: boolean }[] {

@@ -177,7 +177,7 @@ export async function pickImages(): Promise<PickedFile[]> {
 
 /**
  * The menu of the paperclip icon, as in the Gmail app (2026): "Zdjęcia", "Pliki" and, with
- * server 0.4.0, "Wstaw obraz w treści" (an inline picture, as pasted into silo-web's editor).
+ * server 0.4.0, "Wstaw obraz w treści" (an inline picture, as pasted into marshmail-web's editor).
  * Mounted only while open, over `anchor`.
  */
 export function AttachMenu({

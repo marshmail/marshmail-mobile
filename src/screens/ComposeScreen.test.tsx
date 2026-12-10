@@ -318,7 +318,7 @@ describe("inline pictures (server 0.4.0)", () => {
   const preview = "data:image/png;base64,AAAA";
   const pic = {
     id: "u_9",
-    cid: "c9@silo",
+    cid: "c9@marshmail",
     inline: true,
     thumbnail: true,
     filename: "plaza.png",
@@ -361,7 +361,7 @@ describe("inline pictures (server 0.4.0)", () => {
 
     await fireEvent.press(screen.getByLabelText("Zapisz i zamknij"));
     await waitFor(() => expect(puts.at(-1)).toMatchObject({ syncNow: true }));
-    expect(puts.at(-1)?.bodyHtml).toBe('<p>Treść</p><img src="cid:c9@silo">');
+    expect(puts.at(-1)?.bodyHtml).toBe('<p>Treść</p><img src="cid:c9@marshmail">');
     expect(puts.at(-1)?.attachmentIds).toEqual(["u_9"]);
   });
 
@@ -387,7 +387,7 @@ describe("inline pictures (server 0.4.0)", () => {
         HttpResponse.json(
           draft({
             subject: "Oferta",
-            bodyHtml: '<p>Patrz</p><img src="cid:c9@silo">',
+            bodyHtml: '<p>Patrz</p><img src="cid:c9@marshmail">',
             attachments: [pic],
           }),
         ),

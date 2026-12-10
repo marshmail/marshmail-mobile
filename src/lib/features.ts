@@ -18,7 +18,7 @@ export type ServerFeature =
 
 /**
  * The first server version of each feature. `GET /meta` has no feature flags (plan 5.1 lists
- * them, the contract does not; see docs/NOTES-FOR-SILO.md), so the app decides by version.
+ * them, the contract does not; see docs/NOTES-FOR-MARSHMAIL.md), so the app decides by version.
  */
 const SINCE: Record<ServerFeature, string> = {
   search: "0.4.0",
@@ -75,7 +75,7 @@ export type MetaMaybePush = Omit<Meta, "push"> & { push?: Meta["push"] | null };
 /**
  * Whether the server pushes new mail through Expo: unlike the features above it is a flag of
  * `GET /meta` (`push.providers` contains "expo"), because an instance can switch push off
- * (SILO_PUSH_ENABLED=false answers `[]`). Servers before 0.10.0 have no `push` field at all, which
+ * (MARSHMAIL_PUSH_ENABLED=false answers `[]`). Servers before 0.10.0 have no `push` field at all, which
  * the generated type (`push` required) does not show; hence the optional chaining.
  */
 export function hasServerPush(meta: MetaMaybePush | undefined): boolean {

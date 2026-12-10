@@ -13,7 +13,7 @@ const MAX_DEVICE_NAME = 100;
 
 /** Name of this device in the session list: the user-set name, else the model. */
 export function defaultDeviceName(): string {
-  const name = Device.deviceName?.trim() || Device.modelName?.trim() || "Silo Mobile";
+  const name = Device.deviceName?.trim() || Device.modelName?.trim() || "Marshmail Mobile";
   return name.slice(0, MAX_DEVICE_NAME);
 }
 

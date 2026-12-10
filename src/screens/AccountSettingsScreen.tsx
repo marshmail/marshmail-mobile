@@ -64,7 +64,7 @@ function folderDescription(f: Folder): string {
 /**
  * Settings of one account, as the Gmail app's account screen: the name, the sync state with
  * "Synchronizuj teraz", what the server can do, its folders (read only), the connection, the
- * password and removing the account from Silo (the mailbox stays on the server).
+ * password and removing the account from Marshmail (the mailbox stays on the server).
  */
 export function AccountSettingsScreen() {
   const { id = "" } = useLocalSearchParams<{ id: string }>();

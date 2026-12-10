@@ -16,9 +16,9 @@ export const REPLY_ACTION = "reply";
 
 /** What this build knows about push (app.config.js → `extra`). */
 export type PushBuild = {
-  /** The Expo project push tokens are issued for (SILO_EAS_PROJECT_ID). */
+  /** The Expo project push tokens are issued for (MARSHMAIL_EAS_PROJECT_ID). */
   projectId: string | undefined;
-  /** An Android build with google-services.json (SILO_GOOGLE_SERVICES_JSON). */
+  /** An Android build with google-services.json (MARSHMAIL_GOOGLE_SERVICES_JSON). */
   fcm: boolean;
   /** Expo Go: remote notifications are unavailable there on Android since SDK 53. */
   expoGo: boolean;

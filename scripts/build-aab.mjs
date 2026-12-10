@@ -3,10 +3,10 @@
 // enters the repository or android/: the keystore path and password come from the environment
 // and reach the Android Gradle Plugin as its injected signing properties
 // (android.injected.signing.*, passed as ORG_GRADLE_PROJECT_* variables, not on the command line).
-//   SILO_UPLOAD_KEYSTORE           path to the upload keystore (PKCS12, made with keytool)
-//   SILO_UPLOAD_KEYSTORE_PASSWORD  its password (also the key password, as in every PKCS12 store)
-//   SILO_UPLOAD_KEY_ALIAS          the key alias, default "upload"
-//   SILO_ANDROID_CMAKE_DIR         optional: written to android/local.properties as cmake.dir
+//   MARSHMAIL_UPLOAD_KEYSTORE           path to the upload keystore (PKCS12, made with keytool)
+//   MARSHMAIL_UPLOAD_KEYSTORE_PASSWORD  its password (also the key password, as in every PKCS12 store)
+//   MARSHMAIL_UPLOAD_KEY_ALIAS          the key alias, default "upload"
+//   MARSHMAIL_ANDROID_CMAKE_DIR         optional: written to android/local.properties as cmake.dir
 //                                  (Windows: a CMake that copes with long paths)
 // Arguments are passed on to Gradle, for example -PreactNativeArchitectures=arm64-v8a.
 import { spawnSync } from "node:child_process";
@@ -26,17 +26,17 @@ function fail(message) {
   process.exit(1);
 }
 
-const keystore = env("SILO_UPLOAD_KEYSTORE") && resolve(env("SILO_UPLOAD_KEYSTORE"));
-const password = process.env.SILO_UPLOAD_KEYSTORE_PASSWORD;
-const alias = env("SILO_UPLOAD_KEY_ALIAS") ?? "upload";
+const keystore = env("MARSHMAIL_UPLOAD_KEYSTORE") && resolve(env("MARSHMAIL_UPLOAD_KEYSTORE"));
+const password = process.env.MARSHMAIL_UPLOAD_KEYSTORE_PASSWORD;
+const alias = env("MARSHMAIL_UPLOAD_KEY_ALIAS") ?? "upload";
 if (!keystore || !password) {
   fail(
-    "set SILO_UPLOAD_KEYSTORE and SILO_UPLOAD_KEYSTORE_PASSWORD; without the upload key the bundle " +
+    "set MARSHMAIL_UPLOAD_KEYSTORE and MARSHMAIL_UPLOAD_KEYSTORE_PASSWORD; without the upload key the bundle " +
       "would be signed with the debug key, which Google Play rejects",
   );
 }
-if (!existsSync(keystore)) fail(`SILO_UPLOAD_KEYSTORE points to a missing file: ${keystore}`);
-for (const name of ["SILO_GOOGLE_SERVICES_JSON", "SILO_EAS_PROJECT_ID"]) {
+if (!existsSync(keystore)) fail(`MARSHMAIL_UPLOAD_KEYSTORE points to a missing file: ${keystore}`);
+for (const name of ["MARSHMAIL_GOOGLE_SERVICES_JSON", "MARSHMAIL_EAS_PROJECT_ID"]) {
   if (!env(name))
     console.warn(`build-aab: ${name} is not set, the bundle has no push notifications`);
 }
@@ -49,7 +49,7 @@ function run(command, args, options) {
 
 run("npx", ["expo", "prebuild", "--platform", "android"], { cwd: root });
 
-const cmake = env("SILO_ANDROID_CMAKE_DIR");
+const cmake = env("MARSHMAIL_ANDROID_CMAKE_DIR");
 if (cmake) {
   // .properties escaping: backslash and colon
   const value = resolve(cmake).replace(/\\/g, "\\\\").replace(/:/g, "\\:");

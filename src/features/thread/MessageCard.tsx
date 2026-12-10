@@ -129,7 +129,7 @@ export function MessageCard(p: Props) {
     );
   }
 
-  // Silo keeps a star per message (Gmail has it in the ⋮ menu only).
+  // Marshmail keeps a star per message (Gmail has it in the ⋮ menu only).
   const star = (
     <IconButton
       icon={starred ? "star" : "star-outline"}

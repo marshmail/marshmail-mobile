@@ -1,8 +1,8 @@
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 
-/** Base URL of the Silo instance the tests sign in to; msw answers its /api/v1. */
-export const SERVER_URL = "https://silo.test";
+/** Base URL of the Marshmail instance the tests sign in to; msw answers its /api/v1. */
+export const SERVER_URL = "https://marshmail.test";
 export const API = `${SERVER_URL}/api/v1`;
 
 /** GET /meta of the test instance unless a test answers it itself: a 0.3.0 server. */

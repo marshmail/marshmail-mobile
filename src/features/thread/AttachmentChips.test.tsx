@@ -77,7 +77,7 @@ describe("AttachmentChips", () => {
     expect(url).not.toContain("tok_1");
     expect(fileUri).toBe("file:///cache/a_1-oferta.pdf");
     expect(opts.headers.Authorization).toBe("Bearer tok_1");
-    expect(opts.headers["X-Silo-Client"]).toMatch(/^silo-mobile\//);
+    expect(opts.headers["X-Marshmail-Client"]).toMatch(/^marshmail-mobile\//);
     expect(Sharing.shareAsync).toHaveBeenCalledWith("file:///cache/a_1-oferta.pdf", {
       mimeType: "application/pdf",
       dialogTitle: "oferta.pdf",
@@ -124,7 +124,7 @@ describe("thumbnails (server 0.4.0)", () => {
       uri: `${SERVER_URL}/api/v1/attachments/a_7/thumbnail?size=s`,
       headers: {
         Authorization: "Bearer tok_1",
-        "X-Silo-Client": expect.stringMatching(/^silo-mobile./),
+        "X-Marshmail-Client": expect.stringMatching(/^marshmail-mobile./),
       },
     });
     // A PDF keeps the icon of its type.

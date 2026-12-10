@@ -74,7 +74,7 @@ describe("connectEvents", () => {
     const a = last();
     expect(a.url).toBe(`${API}/events`);
     expect(a.headers.Authorization).toBe("Bearer tok_1");
-    expect(a.headers["X-Silo-Client"]).toMatch(/^silo-mobile\/\d+\.\d+\.\d+#.+/);
+    expect(a.headers["X-Marshmail-Client"]).toMatch(/^marshmail-mobile\/\d+\.\d+\.\d+#.+/);
     expect(a.headers["Last-Event-ID"]).toBeUndefined();
 
     a.h.onOpen();
@@ -172,7 +172,7 @@ describe("connectEvents", () => {
     expect(useConnection.getState().state).toBe("polling");
   });
 
-  it("shows offline when Silo does not answer", async () => {
+  it("shows offline when Marshmail does not answer", async () => {
     server.use(http.get(`${API}/meta`, () => HttpResponse.error()));
     stop = connectEvents(qc);
     await waitFor(() => expect(attempts).toHaveLength(1));

@@ -22,7 +22,7 @@ export default function RootLayout() {
 
   return (
     <Providers>
-      {/* A new language remounts every screen under the same navigation state (as silo-web
+      {/* A new language remounts every screen under the same navigation state (as marshmail-web
           remounts its router), so all visible text, headers and the drawer switch at once. */}
       <Stack key={locale} screenOptions={{ headerShown: false }} />
     </Providers>

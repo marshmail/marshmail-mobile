@@ -1,7 +1,7 @@
-# Contributing to silo-mobile
+# Contributing to marshmail-mobile
 
 The main contributing guide lives in the
-[`silo` repository](https://github.com/silopost/silo/blob/main/CONTRIBUTING.md). These are the
+[`marshmail` repository](https://github.com/marshmail/marshmail/blob/main/CONTRIBUTING.md). These are the
 rules specific to this repository.
 
 ## Commits and pull requests
@@ -17,15 +17,15 @@ rules specific to this repository.
 
 ## API contract
 
-- The app is a thin client of silo-server's `/api/v1`: **no domain logic in the client**.
+- The app is a thin client of marshmail-server's `/api/v1`: **no domain logic in the client**.
   Undo windows, draft autosave and deduplication, search parsing and suggestions, snooze and
   scheduled send, filters and the pending-operation queue belong to the server; the app renders,
   caches and updates optimistically. If a feature needs a decision the server does not offer, report
-  it as a contract gap in an issue on [silo-server](https://github.com/silopost/silo-server) instead
+  it as a contract gap in an issue on [marshmail-server](https://github.com/marshmail/marshmail-server) instead
   of implementing it locally.
 - No hand-written DTOs: use the types generated into `src/api/schema.d.ts`.
-- When bumping `silo.serverRef` in `package.json`, run `npm run gen:api` (or
-  `npm run gen:api -- --local ../silo-server/api/openapi.yaml`) and commit the schema in the same
+- When bumping `marshmail.serverRef` in `package.json`, run `npm run gen:api` (or
+  `npm run gen:api -- --local ../marshmail-server/api/openapi.yaml`) and commit the schema in the same
   PR; the `api-contract` CI job fails when they differ. Gate features of a newer server in
   `src/lib/features.ts`.
 - Add native dependencies with `npx expo install <package>` so they match the Expo SDK, and prefer

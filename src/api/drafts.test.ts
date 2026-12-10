@@ -45,7 +45,7 @@ describe("uploadFile", () => {
     expect(xhr.method).toBe("POST");
     expect(xhr.url).toBe(`${API}/uploads`);
     expect(xhr.headers.Authorization).toBe("Bearer tok_1");
-    expect(xhr.headers["X-Silo-Client"]).toMatch(/^silo-mobile\//);
+    expect(xhr.headers["X-Marshmail-Client"]).toMatch(/^marshmail-mobile\//);
     expect(xhr.body).toBeInstanceOf(FormData);
 
     xhr.progress(5, 10);
@@ -62,8 +62,8 @@ describe("uploadFile", () => {
     const xhr = await xhrP;
     expect([...(xhr.body as FormData).keys()]).toEqual(["inline", "file"]);
     expect((xhr.body as FormData).get("inline")).toBe("true");
-    xhr.respond(201, { id: "u_9", cid: "c9@silo", inline: true });
-    await expect(done).resolves.toMatchObject({ cid: "c9@silo" });
+    xhr.respond(201, { id: "u_9", cid: "c9@marshmail", inline: true });
+    await expect(done).resolves.toMatchObject({ cid: "c9@marshmail" });
   });
 
   it("rejects 413 upload_too_large with limit and size of the problem", async () => {

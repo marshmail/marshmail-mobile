@@ -20,7 +20,7 @@ import { useAppTheme } from "../../lib/theme";
 
 /**
  * The buttons of the toolbar above the keyboard, in this order, with labels of the UI language:
- * bold, italic, underline, bullet and numbered list, link, quote (the formatting of silo-web's
+ * bold, italic, underline, bullet and numbered list, link, quote (the formatting of marshmail-web's
  * editor). Keyed by TenTap's own (English) labels; built on render so they follow the language.
  */
 export function toolbarItems(): ToolbarItem[] {
@@ -81,7 +81,7 @@ const initial = (content: unknown) => (content ?? "") as string | object;
 
 /**
  * The message body: TipTap in a WebView (@10play/tentap-editor), the same editor and JSON as
- * silo-web's compose, so a draft keeps its formatting between the phone and the browser. Every
+ * marshmail-web's compose, so a draft keeps its formatting between the phone and the browser. Every
  * change hands over HTML and JSON together (PUT /drafts saves both).
  */
 export function useComposeEditor({ content, loadSeq, onChange, scrollRef }: Options) {

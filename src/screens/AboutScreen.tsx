@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { ScrollView, StyleSheet } from "react-native";
 import { Divider } from "react-native-paper";
-import { silo, version } from "../../package.json";
+import { marshmail, version } from "../../package.json";
 import { logout } from "../api/auth";
 import { metaQuery } from "../api/queries/meta";
 import { SectionTitle, SettingsItem } from "../features/settings/items";
@@ -13,10 +13,10 @@ import { useAppTheme } from "../lib/theme";
 import { useAuth } from "../state/auth";
 
 /** Source of this app (AGPL-3.0: users of the app may get its source). */
-export const SOURCE_URL = "https://github.com/silopost/silo-mobile";
+export const SOURCE_URL = "https://github.com/marshmail/marshmail-mobile";
 
 /** Privacy policy of this app (also linked from the Google Play listing). */
-export const PRIVACY_URL = "https://github.com/silopost/silo-mobile/blob/main/PRIVACY.md";
+export const PRIVACY_URL = "https://github.com/marshmail/marshmail-mobile/blob/main/PRIVACY.md";
 
 /**
  * "O aplikacji": the versions of the app, of the API contract it was built against and of the
@@ -45,7 +45,7 @@ export function AboutScreen() {
       />
       <SettingsItem
         title={t.apiContract}
-        description={`silo-server ${silo.serverRef}`}
+        description={`marshmail-server ${marshmail.serverRef}`}
         icon="file-document-outline"
         testID="about-contract"
       />

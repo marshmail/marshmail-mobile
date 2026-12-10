@@ -1,5 +1,5 @@
 /**
- * Normalises the address of a Silo instance as typed by the user: adds https:// when no scheme is
+ * Normalises the address of a Marshmail instance as typed by the user: adds https:// when no scheme is
  * given, drops a trailing slash and an /api/v1 suffix. Returns null for anything that is not an
  * http(s) URL with a host.
  */

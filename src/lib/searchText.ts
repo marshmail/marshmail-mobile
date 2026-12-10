@@ -1,5 +1,5 @@
 /**
- * Text helpers of the search field (port of silo-web's lib/searchText.ts, text only). The app has
+ * Text helpers of the search field (port of marshmail-web's lib/searchText.ts, text only). The app has
  * no query parser (plan 2.6, 3.12): the server parses and runs the query sent as `q`. The filter
  * chips only add and remove pieces of text.
  */

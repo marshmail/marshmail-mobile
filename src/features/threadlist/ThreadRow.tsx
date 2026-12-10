@@ -98,7 +98,7 @@ export function rowWhen(th: Thread): string | undefined {
   return undefined;
 }
 
-/** Spoken label of a row: state, senders, subject, date and markers, as in silo-web. */
+/** Spoken label of a row: state, senders, subject, date and markers, as in marshmail-web. */
 export function rowLabel(th: Thread, names: string, date: string): string {
   const labelIds = th.labelIds ?? [];
   const parts = [isUnread(th) ? t.unread : null, names, th.subject || t.noSubject, date];

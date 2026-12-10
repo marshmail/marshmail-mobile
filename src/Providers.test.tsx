@@ -34,7 +34,7 @@ describe("theme", () => {
     const AsyncStorage = jest.requireMock("@react-native-async-storage/async-storage") as {
       getItem: (k: string) => Promise<string | null>;
     };
-    const stored = JSON.parse((await AsyncStorage.getItem("silo.ui")) ?? "{}");
+    const stored = JSON.parse((await AsyncStorage.getItem("marshmail.ui")) ?? "{}");
     expect(stored.state).toMatchObject({ theme: "dark", swipeLeftAction: "archive" });
   });
 });

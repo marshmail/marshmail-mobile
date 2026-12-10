@@ -17,11 +17,11 @@ import type { SyncStatus, Thread, ThreadDetail } from "./types";
 
 /**
  * Payload of an event. The contract declares the event types only in prose and `PolledEvent.data`
- * as a free object, so the fields are read with guards (see docs/NOTES-FOR-SILO.md).
+ * as a free object, so the fields are read with guards (see docs/NOTES-FOR-MARSHMAIL.md).
  */
 export type EventData = Record<string, unknown>;
 
-/** Event types the app listens to (plan 5.4); the same list as silo-web's. */
+/** Event types the app listens to (plan 5.4); the same list as marshmail-web's. */
 export const EVENT_TYPES = [
   "message.new",
   "thread.updated",
@@ -45,8 +45,8 @@ const strings = (v: unknown) =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
 
 /**
- * Maps one event to cache updates and invalidations (plan 5.4), a port of silo-web's. `ownClientId`
- * is this installation's X-Silo-Client: events with that `origin` were caused by this app.
+ * Maps one event to cache updates and invalidations (plan 5.4), a port of marshmail-web's. `ownClientId`
+ * is this installation's X-Marshmail-Client: events with that `origin` were caused by this app.
  */
 export function applyEvent(
   qc: QueryClient,
@@ -221,7 +221,7 @@ export const eventsConfig = {
   /** Delay before the n-th reconnect: min · 2^(n-1), at most max. */
   backoffMinMs: 1000,
   backoffMaxMs: 30_000,
-  /** Polling interval of the fallback: plan 3.14's 15 s (silo-web polls every 5 s). */
+  /** Polling interval of the fallback: plan 3.14's 15 s (marshmail-web polls every 5 s). */
   pollIntervalMs: 15_000,
   /** While polling, how often to try SSE again. */
   sseRetryMs: 5 * 60_000,
@@ -292,7 +292,7 @@ export function connectEvents(qc: QueryClient): () => void {
     clearTimeout(sseRetryTimer);
   };
 
-  // Tells "Silo unreachable" (offline banner) apart from "the stream alone failed".
+  // Tells "Marshmail unreachable" (offline banner) apart from "the stream alone failed".
   const probe = async () => {
     try {
       await call(api().GET("/meta"));
@@ -312,7 +312,7 @@ export function connectEvents(qc: QueryClient): () => void {
     const current = () => my === attempt && !stopped;
     const headers: Record<string, string> = {
       Authorization: `Bearer ${token}`,
-      "X-Silo-Client": ownId,
+      "X-Marshmail-Client": ownId,
     };
     if (lastId !== null) headers["Last-Event-ID"] = String(lastId);
     const es = eventsConfig.createEventSource(apiBaseUrl(serverUrl) + eventsConfig.path, headers, {

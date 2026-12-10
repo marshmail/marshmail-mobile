@@ -1,17 +1,17 @@
-# Privacy policy of the Silopost Android app
+# Privacy policy of the Marshmail Android app
 
 Effective date: `<EFFECTIVE DATE>`
 
-This policy covers the Silopost app for Android (package `dev.silopost.mobile`, called "the app"),
+This policy covers the Marshmail app for Android (package `dev.marshmail.mobile`, called "the app"),
 published on Google Play by `<PUBLISHER NAME>` ("we"). Contact: `<CONTACT EMAIL>`.
 
-The app is the open-source mail client of [Silopost](https://github.com/silopost/silo), a mail
+The app is the open-source mail client of [Marshmail](https://github.com/marshmail/marshmail), a mail
 system that you or your organisation run on your own server. Its source code is public at
-<https://github.com/silopost/silo-mobile>, so every statement below can be checked against it.
+<https://github.com/marshmail/marshmail-mobile>, so every statement below can be checked against it.
 
 ## Summary
 
-- The app works only with a Silopost server whose address you enter. Your mail, your mailbox
+- The app works only with a Marshmail server whose address you enter. Your mail, your mailbox
   password and your settings go to that server and nowhere else. **We run no server that receives
   your mail or your account data, and we have no access to your server.**
 - There is no account with us. The app contains no ads, no analytics, no tracking and no crash
@@ -22,19 +22,19 @@ system that you or your organisation run on your own server. Its source code is 
 
 ## Who is responsible for your data
 
-The Silopost server you sign in to is run by you or by someone you chose (for example your
+The Marshmail server you sign in to is run by you or by someone you chose (for example your
 employer). Whoever runs that server decides what is stored on it, for how long and who can see it;
 their privacy policy applies to the data held there. We publish the app only and do not act on
 behalf of that operator.
 
-## What the app sends to your Silopost server
+## What the app sends to your Marshmail server
 
 All of this goes only to the server address you enter on the sign-in screen, over HTTPS (the app
 from Google Play refuses unencrypted `http://` connections):
 
 - **Sign-in:** your mailbox address and password, once, to obtain a sign-in token. The password is
   not stored on the device. While you type the server address, the app asks that address for its
-  version (`/api/v1/meta`) to tell you whether it is a Silopost server.
+  version (`/api/v1/meta`) to tell you whether it is a Marshmail server.
 - **Device name:** the name of your phone as set in its settings (or its model name), so that you
   can recognise this sign-in in the list of signed-in devices. It can contain your name if your
   phone's name does.
@@ -103,7 +103,7 @@ no token is sent to Expo or to your server.
   default. If you choose to show them, for one message or always (Settings → General settings → Images), your phone
   loads them directly from the sender's servers or the servers named in the message. Those servers
   can then see your IP address, the time and that the message was opened, which senders sometimes
-  use for tracking. Images attached to or embedded in the message come from your Silopost server.
+  use for tracking. Images attached to or embedded in the message come from your Marshmail server.
 - **Links** you tap open in your browser (a Custom Tab), `mailto:` and `tel:` links in the matching
   app. The browser and the website's own privacy policies apply there.
 
@@ -129,7 +129,7 @@ loads no remote content unless you allow images.
 ## Your choices and deleting your data
 
 The app has no account with us, so there is nothing we can delete for you. Your data lives on your
-Silopost server and on your device:
+Marshmail server and on your device:
 
 - **Stop notifications:** switch "Inbox notifications" off in Settings → General settings. The app asks
   your server to delete the push registration of this device. Revoking the notification permission
@@ -144,9 +144,9 @@ Silopost server and on your device:
   settings. The Firebase installation ID and FCM token stored by Google are deleted according to
   Google's retention rules for inactive installations.
 - **Data on your server** (mail, accounts, settings, sessions) is managed by whoever runs the
-  server. You can remove mail accounts in the app (Settings → the account → Remove account from Silo) and end other
+  server. You can remove mail accounts in the app (Settings → the account → Remove account from Marshmail) and end other
   sessions under Settings → About the app → Sessions and devices; anything else, including deleting your
-  Silopost user, is done by the server's administrator.
+  Marshmail user, is done by the server's administrator.
 
 ## Children
 
@@ -155,10 +155,10 @@ The app is a general-purpose mail client and is not directed at children.
 ## Changes
 
 We will publish changes to this policy in this file; its history is in the
-[git history of the repository](https://github.com/silopost/silo-mobile/commits/main/PRIVACY.md).
+[git history of the repository](https://github.com/marshmail/marshmail-mobile/commits/main/PRIVACY.md).
 The effective date at the top shows the current version.
 
 ## Contact
 
-Questions about this policy: `<CONTACT EMAIL>`. Questions about data on your Silopost server: the
+Questions about this policy: `<CONTACT EMAIL>`. Questions about data on your Marshmail server: the
 administrator of that server.

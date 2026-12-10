@@ -1,5 +1,5 @@
-// Rasterises the brand icon assets/icon.svg (a copy of silo-web/public/icons/icon.svg, the
-// source of truth: keep the two identical; the original artwork is silo/docs/brand-icon.svg) into the Expo icon PNGs referenced by app.config.js
+// Rasterises the brand icon assets/icon.svg (a copy of marshmail-web/public/icons/icon.svg, the
+// source of truth: keep the two identical; the original artwork is marshmail/docs/brand-icon.svg) into the Expo icon PNGs referenced by app.config.js
 // and the Google Play graphics of the store listing (fastlane/metadata/android/en-US/images).
 // Uses @resvg/resvg-js (devDependency, prebuilt renderer) and writes PNGs with node:zlib, so
 // icon.png can be saved without an alpha channel (App Store rule). Run `npm run gen:icons`
@@ -13,7 +13,7 @@
 //   images/featureGraphic.png    1024 x 500, 24-bit (no alpha): icon, the wordmark and a tagline
 // The adaptive icon background is the plain colour adaptiveIcon.backgroundColor (#FFFFFF).
 // The feature graphic's text uses the first installed font of FONT (the brand font Nunito, as in
-// silo-web's wordmark, where installed); the script stops if no font renders the text.
+// marshmail-web's wordmark, where installed); the script stops if no font renders the text.
 import { Buffer } from "node:buffer";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -101,7 +101,7 @@ write("favicon.png", 48, icon, 1);
 write("splash-icon.png", 1024, icon, 1);
 console.log(`icons written to ${dir}`);
 
-// Google Play listing graphics. Colours: silo-web's ink and ink-muted (styles/theme.css).
+// Google Play listing graphics. Colours: marshmail-web's ink and ink-muted (styles/theme.css).
 const FONT = "Nunito, 'Segoe UI', Roboto, 'Noto Sans', 'DejaVu Sans', Arial, sans-serif";
 const INK = "#1f1f1f";
 const INK_MUTED = "#444746";
@@ -127,7 +127,7 @@ function featureGraphic() {
   for (;;) {
     const iconSize = 210 * k;
     const gap = 48 * k;
-    const word = measure(132 * k, 800, "Silopost");
+    const word = measure(132 * k, 800, "Marshmail");
     const tag = measure(40 * k, 400, TAGLINE);
     const lines = 30 * k;
     const textWidth = Math.max(word.width, tag.width);
@@ -146,7 +146,7 @@ function featureGraphic() {
     const body =
       `<rect width="${width}" height="${height}" fill="#ffffff"/>` +
       image(icon, left, (height - iconSize) / 2, iconSize) +
-      text(textLeft - word.x, wordBaseline, 132 * k, 800, INK, "Silopost") +
+      text(textLeft - word.x, wordBaseline, 132 * k, 800, INK, "Marshmail") +
       text(textLeft - tag.x, tagBaseline, 40 * k, 400, INK_MUTED, TAGLINE);
     return png(width, height, draw(width, height, body), false);
   }

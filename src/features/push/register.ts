@@ -197,7 +197,7 @@ export function registerAgain(): Promise<void> {
       try {
         await register(accountIds);
       } catch (err) {
-        // An account chosen here was removed (in silo-web, say): keep the ones that remain.
+        // An account chosen here was removed (in marshmail-web, say): keep the ones that remain.
         if (!accountIds || !isApiError(err, 422) || err.code !== "invalid_account") throw err;
         const session = await queryClient.fetchQuery(sessionQuery);
         const remaining = accountIds.filter((id) => session.accounts?.some((a) => a.id === id));

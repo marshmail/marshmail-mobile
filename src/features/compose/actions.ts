@@ -14,7 +14,7 @@ export type DraftMode = NonNullable<CreateDraftBody["mode"]>;
 let creating = false;
 
 /**
- * POST /drafts and the compose screen for the new draft (port of silo-web's openReply). The
+ * POST /drafts and the compose screen for the new draft (port of marshmail-web's openReply). The
  * server prefills recipients, subject and quote of a reply or forward (plan 2.6). A second tap
  * while the first draft is being created does nothing. `navigate` opens the compose screen
  * (the "Reply" button of a notification passes one that waits for the start-up redirect).

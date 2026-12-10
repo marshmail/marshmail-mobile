@@ -8,8 +8,8 @@ jest.setTimeout(30_000);
 
 /** Signs in (secure store and auth state) as the root layout would find it at start-up. */
 export function signIn(): void {
-  secureStore().set("silo.serverUrl", SERVER_URL);
-  secureStore().set("silo.token", "tok_1");
+  secureStore().set("marshmail.serverUrl", SERVER_URL);
+  secureStore().set("marshmail.token", "tok_1");
   useAuth.setState({ status: "signedIn", serverUrl: SERVER_URL, token: "tok_1" });
 }
 

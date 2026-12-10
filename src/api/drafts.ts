@@ -101,7 +101,7 @@ export const isAbortError = (err: unknown) => err instanceof Error && err.name =
 /**
  * POST /uploads (multipart, field `file`) through XMLHttpRequest, which reports upload progress
  * (plan 5.6); fetch does not. React Native sends a file from its URI when FormData gets
- * `{uri, name, type}`. Same headers as the API client: bearer token and X-Silo-Client. Rejects
+ * `{uri, name, type}`. Same headers as the API client: bearer token and X-Marshmail-Client. Rejects
  * with ApiError for an error answer (413 upload_too_large carries limit and size). `inline`
  * (server 0.4.0): a picture shown in the body; the form field comes before the file and the
  * answer carries its cid (422 inline_not_image for other types).
@@ -113,13 +113,13 @@ export async function uploadFile(
   inline = false,
 ): Promise<UploadInfo> {
   const { serverUrl, token } = useAuth.getState();
-  if (!serverUrl) throw new Error("No Silo server configured");
+  if (!serverUrl) throw new Error("No Marshmail server configured");
   const client = await clientId();
   if (signal?.aborted) throw abortError();
   return new Promise((resolve, reject) => {
     const xhr = uploadConfig.createXhr();
     xhr.open("POST", `${apiBaseUrl(serverUrl)}/uploads`);
-    xhr.setRequestHeader("X-Silo-Client", client);
+    xhr.setRequestHeader("X-Marshmail-Client", client);
     if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.setRequestHeader("Accept", "application/json");
     xhr.upload.onprogress = (e) => {

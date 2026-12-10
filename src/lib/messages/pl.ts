@@ -17,7 +17,7 @@ const n3 = (n: number, one: string, few: string, many: string) =>
 
 /** UI strings in Polish: a translation of messages/en.ts with the same keys. */
 export const pl: Messages = {
-  appName: "Silo",
+  appName: "Marshmail",
   formatNumber: num,
   loading: "Wczytywanie…",
   retry: "Ponów",
@@ -40,11 +40,11 @@ export const pl: Messages = {
 
   // login
   loginTitle: "Zaloguj się",
-  loginSubtitle: "Podaj adres serwera Silo oraz adres i hasło swojej skrzynki pocztowej",
+  loginSubtitle: "Podaj adres serwera Marshmail oraz adres i hasło swojej skrzynki pocztowej",
   serverUrl: "Adres serwera",
   invalidServerUrl: "Wpisz adres serwera, np. https://poczta.example.com",
   checkingServer: "Sprawdzanie serwera…",
-  serverInfo: (version: string) => `Silo · serwer ${version}`,
+  serverInfo: (version: string) => `Marshmail · serwer ${version}`,
   email: "Adres e-mail",
   password: "Hasło",
   signIn: "Zaloguj",
@@ -151,7 +151,7 @@ export const pl: Messages = {
   pendingOps: (n: number) =>
     `${num(n)} ${p3(n, "zmiana oczekuje", "zmiany oczekują", "zmian oczekuje")}.`,
   retryNow: "Ponów teraz",
-  siloOffline: "Brak połączenia z Silo. Ponawiam…",
+  marshmailOffline: "Brak połączenia z Marshmail. Ponawiam…",
   sendFailedOpen: "Nie udało się wysłać",
   open: "Otwórz",
   initialSync: (done: string, total: string) => `Synchronizacja: ${done} z ${total} wiadomości`,
@@ -166,7 +166,7 @@ export const pl: Messages = {
   messageCount: (n: number) => `${num(n)} ${p3(n, "wiadomość", "wiadomości", "wiadomości")}`,
   themes: { system: "Domyślny systemowy", light: "Jasny", dark: "Ciemny" },
 
-  // thread actions: snackbars, undo, sheets (texts of silo-web); n = number of threads
+  // thread actions: snackbars, undo, sheets (texts of marshmail-web); n = number of threads
   undo: "Cofnij",
   ok: "OK",
   create: "Utwórz",
@@ -327,7 +327,7 @@ export const pl: Messages = {
       : `Nie udało się zmienić ${what} na serwerze poczty – przywrócono stan z serwera`;
   },
 
-  // compose (slice 7; texts of silo-web and the Gmail app). Sizes come formatted (formatSize).
+  // compose (slice 7; texts of marshmail-web and the Gmail app). Sizes come formatted (formatSize).
   newMessage: "Nowa wiadomość",
   saveAndClose: "Zapisz i zamknij",
   attach: "Załącz pliki",
@@ -440,7 +440,7 @@ export const pl: Messages = {
   pushAccountsSave: "Zapisz",
   pushAccountsHint: "Wybierz konta, o których nowej poczcie chcesz dostawać powiadomienia",
   pushPermissionDenied:
-    "Brak zgody na powiadomienia. Możesz ją przyznać w ustawieniach systemu (Aplikacje → Silo → Powiadomienia).",
+    "Brak zgody na powiadomienia. Możesz ją przyznać w ustawieniach systemu (Aplikacje → Marshmail → Powiadomienia).",
   pushServerDisabled: "Serwer ma wyłączone powiadomienia push.",
   pushInvalidAccount: "Serwer nie zna jednego z wybranych kont. Odśwież listę kont.",
   pushTokenFailed:
@@ -462,10 +462,10 @@ export const pl: Messages = {
   generalSectionMessages: "Wiadomości",
 
   // server settings (phase 4: GET/PATCH /settings)
-  syncedSection: "Konto Silo (synchronizowane)",
+  syncedSection: "Konto Marshmail (synchronizowane)",
   syncedNote:
-    "Te ustawienia są zapisywane na serwerze Silo i obowiązują na wszystkich urządzeniach i w przeglądarce.",
-  deviceSettingsNote: "Ustawienia poza sekcją „Konto Silo” dotyczą tylko tego urządzenia.",
+    "Te ustawienia są zapisywane na serwerze Marshmail i obowiązują na wszystkich urządzeniach i w przeglądarce.",
+  deviceSettingsNote: "Ustawienia poza sekcją „Konto Marshmail” dotyczą tylko tego urządzenia.",
   undoSendTitle: "Czas na cofnięcie wysyłki",
   undoSendSeconds: (n: number) => `${n} s`,
   signatureTitle: "Podpis",
@@ -479,7 +479,7 @@ export const pl: Messages = {
   timezoneSearch: "Szukaj strefy",
   desktopNotificationsTitle: "Powiadomienia na komputerze",
   desktopNotificationsNote:
-    "Ustawienie przeglądarki dla Silo w sieci; powiadomienia na tym telefonie ustawisz w sekcji Powiadomienia.",
+    "Ustawienie przeglądarki dla Marshmail w sieci; powiadomienia na tym telefonie ustawisz w sekcji Powiadomienia.",
   invalidSetting: "Serwer odrzucił tę wartość ustawienia.",
   invalidTimezone: "Nieznana strefa czasowa.",
 
@@ -581,17 +581,17 @@ export const pl: Messages = {
   showPassword: "Pokaż hasło",
   hidePassword: "Ukryj hasło",
   passwordChanged: "Hasło zmienione",
-  removeAccount: "Usuń konto z Silo",
-  removeAccountTitle: "Usunąć konto z Silo?",
+  removeAccount: "Usuń konto z Marshmail",
+  removeAccountTitle: "Usunąć konto z Marshmail?",
   removeAccountBody:
-    "Usunie cache i ustawienia tego konta w Silo. Skrzynka na serwerze pozostaje nietknięta.",
+    "Usunie cache i ustawienia tego konta w Marshmail. Skrzynka na serwerze pozostaje nietknięta.",
   remove: "Usuń",
-  accountRemoved: "Konto usunięte z Silo",
+  accountRemoved: "Konto usunięte z Marshmail",
   accountNotFound: "Nie ma takiego konta",
 
   // add account
   addAccountTitle: "Dodaj konto",
-  addAccountIntro: "Dodaj skrzynkę IMAP/SMTP. Silo sprawdzi połączenie przed zapisaniem.",
+  addAccountIntro: "Dodaj skrzynkę IMAP/SMTP. Marshmail sprawdzi połączenie przed zapisaniem.",
   displayNameOptional: "Nazwa wyświetlana (opcjonalnie)",
   advanced: "Ustawienia zaawansowane",
   imapHost: "Serwer IMAP",
@@ -599,9 +599,9 @@ export const pl: Messages = {
   port: "Port",
   security: "Zabezpieczenia",
   usernameOptional: "Nazwa użytkownika (domyślnie adres e-mail)",
-  defaultServer: "Konto na domyślnym serwerze poczty tej instancji Silo",
+  defaultServer: "Konto na domyślnym serwerze poczty tej instancji Marshmail",
   defaultServerNoCustom:
-    "Ta instancja Silo pozwala dodawać tylko konta na swoim domyślnym serwerze poczty.",
+    "Ta instancja Marshmail pozwala dodawać tylko konta na swoim domyślnym serwerze poczty.",
   testConnection: "Sprawdź połączenie",
   testing: "Sprawdzanie…",
   add: "Dodaj",
@@ -625,7 +625,7 @@ export const pl: Messages = {
   invalidPort: "Port musi być liczbą od 1 do 65535",
   accountErrors: {
     account_test_failed: "Nie udało się połączyć z kontem. Sprawdź kroki poniżej.",
-    account_limit_reached: "Osiągnięto limit kont na tym serwerze Silo.",
+    account_limit_reached: "Osiągnięto limit kont na tym serwerze Marshmail.",
     account_exists: "To konto jest już dodane.",
     custom_servers_disabled: "Ta instancja nie pozwala na inne serwery poczty.",
     host_not_allowed: "Ten serwer poczty nie jest dozwolony.",
@@ -638,11 +638,11 @@ export const pl: Messages = {
   // about
   appVersion: "Wersja aplikacji",
   apiContract: "Kontrakt API",
-  serverAddressTitle: "Serwer Silo",
+  serverAddressTitle: "Serwer Marshmail",
   serverVersion: "Wersja serwera",
   apiVersion: "Wersja API",
   authModeTitle: "Logowanie",
-  authModes: { imap: "Hasłem skrzynki pocztowej", local: "Kontem Silo" },
+  authModes: { imap: "Hasłem skrzynki pocztowej", local: "Kontem Marshmail" },
   attachmentLimit: "Limit załączników",
   license: "Licencja",
   licenseValue: "AGPL-3.0 · kod źródłowy",

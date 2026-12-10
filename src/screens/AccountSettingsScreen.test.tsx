@@ -209,7 +209,7 @@ describe("account settings", () => {
     await fireEvent.press(await screen.findByTestId("remove-account"));
     expect(
       await screen.findByText(
-        "Usunie cache i ustawienia tego konta w Silo. Skrzynka na serwerze pozostaje nietknięta.",
+        "Usunie cache i ustawienia tego konta w Marshmail. Skrzynka na serwerze pozostaje nietknięta.",
       ),
     ).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("remove-confirm"));

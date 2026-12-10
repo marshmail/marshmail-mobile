@@ -8,7 +8,7 @@ import type { MessageAttachment } from "../types";
 export const MAX_RETRIES = 6;
 
 /**
- * Sanitised HTML of a message (port of silo-web). The response is immutable, so it never goes
+ * Sanitised HTML of a message (port of marshmail-web). The response is immutable, so it never goes
  * stale. A body that is not mirrored yet answers 503 content_not_available with Retry-After (plan
  * 5.1): the query retries after the advised delay (up to 6 times) and the card shows a spinner.
  */

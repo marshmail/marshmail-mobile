@@ -22,7 +22,7 @@ describe("apiBaseUrl", () => {
 });
 
 describe("headers middleware", () => {
-  it("sends the bearer token and X-Silo-Client with the installation id", async () => {
+  it("sends the bearer token and X-Marshmail-Client with the installation id", async () => {
     useAuth.setState({ status: "signedIn", serverUrl: SERVER_URL, token: "tok_1" });
     let seen: Headers | undefined;
     server.use(
@@ -35,10 +35,10 @@ describe("headers middleware", () => {
     await call(api().GET("/session"));
 
     expect(seen?.get("authorization")).toBe("Bearer tok_1");
-    const clientId = seen?.get("x-silo-client") ?? "";
-    expect(clientId).toMatch(/^silo-mobile\/0\.1\.0#[a-z0-9]{8}$/);
+    const clientId = seen?.get("x-marshmail-client") ?? "";
+    expect(clientId).toMatch(/^marshmail-mobile\/0\.1\.0#[a-z0-9]{8}$/);
     // The installation id is created once and kept in the secure store.
-    expect(clientId.split("#")[1]).toBe(secureStore().get("silo.installationId"));
+    expect(clientId.split("#")[1]).toBe(secureStore().get("marshmail.installationId"));
   });
 
   it("sends no Authorization header when signed out", async () => {
@@ -53,14 +53,14 @@ describe("headers middleware", () => {
     await call(createApiClient(SERVER_URL).GET("/meta"));
 
     expect(seen?.has("authorization")).toBe(false);
-    expect(seen?.get("x-silo-client")).toMatch(/^silo-mobile\//);
+    expect(seen?.get("x-marshmail-client")).toMatch(/^marshmail-mobile\//);
   });
 
   it("keeps the installation id across requests", async () => {
     const ids: string[] = [];
     server.use(
       http.get(`${API}/meta`, ({ request }) => {
-        ids.push(request.headers.get("x-silo-client") ?? "");
+        ids.push(request.headers.get("x-marshmail-client") ?? "");
         return HttpResponse.json({ serverVersion: "0.3.0" });
       }),
     );
@@ -73,7 +73,7 @@ describe("headers middleware", () => {
 
 describe("401 handling", () => {
   it("signs out and forgets the token when the session ended", async () => {
-    secureStore().set("silo.token", "tok_1");
+    secureStore().set("marshmail.token", "tok_1");
     useAuth.setState({ status: "signedIn", serverUrl: SERVER_URL, token: "tok_1" });
     server.use(
       http.get(`${API}/session`, () =>
@@ -85,7 +85,7 @@ describe("401 handling", () => {
 
     await waitForStatus("signedOut");
     expect(useAuth.getState().token).toBeNull();
-    expect(secureStore().has("silo.token")).toBe(false);
+    expect(secureStore().has("marshmail.token")).toBe(false);
   });
 
   it("does not sign out on a failed sign-in", async () => {

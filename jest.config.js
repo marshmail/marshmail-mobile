@@ -28,7 +28,7 @@ const transformed = [
 
 /** @type {import('jest').Config} */
 module.exports = {
-  // Android is the target platform of silo-mobile, so components render with Platform.OS android.
+  // Android is the target platform of marshmail-mobile, so components render with Platform.OS android.
   preset: "jest-expo/android",
   testEnvironment: "./jest.environment.js",
   transform: { "\\.mjs$": jsTransform },

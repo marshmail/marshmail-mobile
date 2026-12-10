@@ -2,7 +2,7 @@ import type { components } from "./schema";
 
 type Schemas = components["schemas"];
 
-/** Aliases of the generated contract types (as in silo-web); no hand-written DTOs (plan 2.6). */
+/** Aliases of the generated contract types (as in marshmail-web); no hand-written DTOs (plan 2.6). */
 export type Address = Schemas["Address"];
 export type Account = Schemas["Account"];
 export type Label = Schemas["Label"];

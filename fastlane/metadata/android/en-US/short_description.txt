@@ -1,1 +1,1 @@
-Mail app for your own self-hosted Silopost server, with threads and labels
+Mail app for your own self-hosted Marshmail server, with threads and labels

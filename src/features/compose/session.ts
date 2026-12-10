@@ -111,7 +111,7 @@ let uploadSeq = 0;
 
 /**
  * Editing state of one open draft, kept outside React so that the save started by leaving the
- * screen finishes after the screen is gone (port of silo-web's DraftSession). The server owns the
+ * screen finishes after the screen is gone (port of marshmail-web's DraftSession). The server owns the
  * draft (plan 2.6): this keeps the edits in memory only and sends PUT /drafts/{id} with the
  * version it edited after 2 s of idle time, when a field loses focus, when the app goes to the
  * background and when the screen closes (the last two with syncNow).

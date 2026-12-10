@@ -32,8 +32,8 @@ jobs:
           CI: "1"
 
   api-contract:
-    # Fails until silopost/silo-server is public and has the ref declared in
-    # package.json ("silo.serverRef"); see README, "API contract".
+    # Fails until marshmail/marshmail-server is public and has the ref declared in
+    # package.json ("marshmail.serverRef"); see README, "API contract".
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,11 +44,11 @@ jobs:
       - run: npm ci
       - name: Read declared server ref
         id: ref
-        run: echo "ref=$(node -p "require('./package.json').silo.serverRef")" >> "$GITHUB_OUTPUT"
-      - name: Check out silo-server
+        run: echo "ref=$(node -p "require('./package.json').marshmail.serverRef")" >> "$GITHUB_OUTPUT"
+      - name: Check out marshmail-server
         uses: actions/checkout@v4
         with:
-          repository: silopost/silo-server
+          repository: marshmail/marshmail-server
           ref: ${{ steps.ref.outputs.ref }}
           path: server
       - run: npm run gen:api -- --local server/api/openapi.yaml

@@ -12,10 +12,10 @@ const n2 = (n: number, one: string, other: string) =>
 /**
  * UI strings in English, the source language: the type of every other dictionary
  * (messages/pl.ts) is derived from this object, so a missing key is a compile error. Wording
- * follows the Gmail app for Android where it has the same element, silo-web elsewhere.
+ * follows the Gmail app for Android where it has the same element, marshmail-web elsewhere.
  */
 export const en = {
-  appName: "Silo",
+  appName: "Marshmail",
   /** Digit grouping of the language, for every number the UI shows (lib/format.ts). */
   formatNumber: num,
   loading: "Loading…",
@@ -43,11 +43,11 @@ export const en = {
   // login
   loginTitle: "Sign in",
   loginSubtitle:
-    "Enter the address of your Silo server and the address and password of your mailbox",
+    "Enter the address of your Marshmail server and the address and password of your mailbox",
   serverUrl: "Server address",
   invalidServerUrl: "Enter the server address, e.g. https://mail.example.com",
   checkingServer: "Checking the server…",
-  serverInfo: (version: string) => `Silo · server ${version}`,
+  serverInfo: (version: string) => `Marshmail · server ${version}`,
   email: "Email address",
   password: "Password",
   signIn: "Sign in",
@@ -154,7 +154,7 @@ export const en = {
   mailServerOffline: (host: string) => `Can't connect to the mail server (${host}).`,
   pendingOps: (n: number) => `${n2(n, "change is", "changes are")} waiting.`,
   retryNow: "Retry now",
-  siloOffline: "Can't connect to Silo. Retrying…",
+  marshmailOffline: "Can't connect to Marshmail. Retrying…",
   sendFailedOpen: "Couldn't send",
   open: "Open",
   initialSync: (done: string, total: string) => `Syncing: ${done} of ${total} messages`,
@@ -195,7 +195,7 @@ export const en = {
       ? `${num(unread)} unread · ${n2(total, "conversation", "conversations")}`
       : n2(total, "conversation", "conversations"),
   labelLocalOnly: "Only on this device – the mail server doesn't support keywords",
-  labelPartial: (folders: string) => `Only in Silo in the folders: ${folders}`,
+  labelPartial: (folders: string) => `Only in Marshmail in the folders: ${folders}`,
   labelDeleteTitle: (name: string) => `Delete the label "${name}"?`,
   labelDeleteBody:
     "The label and its keyword are removed from the messages on the server. The messages stay.",
@@ -443,7 +443,7 @@ export const en = {
   pushAccountsSave: "Save",
   pushAccountsHint: "Choose the accounts whose new mail you want to be notified about",
   pushPermissionDenied:
-    "Notifications aren't allowed. You can allow them in the system settings (Apps → Silo → Notifications).",
+    "Notifications aren't allowed. You can allow them in the system settings (Apps → Marshmail → Notifications).",
   pushServerDisabled: "The server has push notifications turned off.",
   pushInvalidAccount:
     "The server doesn't know one of the chosen accounts. Refresh the account list.",
@@ -466,10 +466,10 @@ export const en = {
   generalSectionMessages: "Messages",
 
   // server settings (GET/PATCH /settings)
-  syncedSection: "Silo account (synced)",
+  syncedSection: "Marshmail account (synced)",
   syncedNote:
-    "These settings are saved on the Silo server and apply on all your devices and in the browser.",
-  deviceSettingsNote: 'Settings outside the "Silo account" section apply only to this device.',
+    "These settings are saved on the Marshmail server and apply on all your devices and in the browser.",
+  deviceSettingsNote: 'Settings outside the "Marshmail account" section apply only to this device.',
   undoSendTitle: "Undo send period",
   undoSendSeconds: (n: number) => `${n} s`,
   signatureTitle: "Signature",
@@ -483,7 +483,7 @@ export const en = {
   timezoneSearch: "Search time zones",
   desktopNotificationsTitle: "Desktop notifications",
   desktopNotificationsNote:
-    "A browser setting for Silo on the web; set notifications on this phone under Notifications.",
+    "A browser setting for Marshmail on the web; set notifications on this phone under Notifications.",
   invalidSetting: "The server rejected this value.",
   invalidTimezone: "Unknown time zone.",
 
@@ -557,7 +557,7 @@ export const en = {
   fullCompare: "Full comparison",
   fullCompareHint: "Compares all messages and flags with the server. This may take longer.",
   capabilitiesTitle: "Server capabilities",
-  keywordsUnsupported: "Labels only in Silo – the server doesn't support keywords",
+  keywordsUnsupported: "Labels only in Marshmail – the server doesn't support keywords",
   foldersTitle: "Folders",
   folderRoles: {
     inbox: "Inbox",
@@ -585,17 +585,17 @@ export const en = {
   showPassword: "Show password",
   hidePassword: "Hide password",
   passwordChanged: "Password changed",
-  removeAccount: "Remove account from Silo",
-  removeAccountTitle: "Remove the account from Silo?",
+  removeAccount: "Remove account from Marshmail",
+  removeAccountTitle: "Remove the account from Marshmail?",
   removeAccountBody:
-    "Silo deletes the cache and settings of this account. The mailbox on the server stays untouched.",
+    "Marshmail deletes the cache and settings of this account. The mailbox on the server stays untouched.",
   remove: "Remove",
-  accountRemoved: "Account removed from Silo",
+  accountRemoved: "Account removed from Marshmail",
   accountNotFound: "This account doesn't exist",
 
   // add account
   addAccountTitle: "Add account",
-  addAccountIntro: "Add an IMAP/SMTP mailbox. Silo checks the connection before saving it.",
+  addAccountIntro: "Add an IMAP/SMTP mailbox. Marshmail checks the connection before saving it.",
   displayNameOptional: "Display name (optional)",
   advanced: "Advanced settings",
   imapHost: "IMAP server",
@@ -603,8 +603,8 @@ export const en = {
   port: "Port",
   security: "Security",
   usernameOptional: "Username (the email address by default)",
-  defaultServer: "Account on the default mail server of this Silo instance",
-  defaultServerNoCustom: "This Silo instance only allows accounts on its default mail server.",
+  defaultServer: "Account on the default mail server of this Marshmail instance",
+  defaultServerNoCustom: "This Marshmail instance only allows accounts on its default mail server.",
   testConnection: "Test connection",
   testing: "Testing…",
   add: "Add",
@@ -628,7 +628,7 @@ export const en = {
   invalidPort: "The port must be a number from 1 to 65535",
   accountErrors: {
     account_test_failed: "Couldn't connect to the account. Check the steps below.",
-    account_limit_reached: "The account limit of this Silo server has been reached.",
+    account_limit_reached: "The account limit of this Marshmail server has been reached.",
     account_exists: "This account is already added.",
     custom_servers_disabled: "This instance doesn't allow other mail servers.",
     host_not_allowed: "This mail server isn't allowed.",
@@ -641,11 +641,11 @@ export const en = {
   // about
   appVersion: "App version",
   apiContract: "API contract",
-  serverAddressTitle: "Silo server",
+  serverAddressTitle: "Marshmail server",
   serverVersion: "Server version",
   apiVersion: "API version",
   authModeTitle: "Sign-in",
-  authModes: { imap: "With the mailbox password", local: "With a Silo account" },
+  authModes: { imap: "With the mailbox password", local: "With a Marshmail account" },
   attachmentLimit: "Attachment limit",
   license: "License",
   licenseValue: "AGPL-3.0 · source code",

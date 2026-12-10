@@ -72,7 +72,7 @@ describe("accounts API", () => {
     const err = await testAccount({ password: "pw" }).catch((e: unknown) => e);
     expect(testFailure(err)).toBeUndefined();
     expect(accountError(err)).toEqual({
-      message: "Osiągnięto limit kont na tym serwerze Silo.",
+      message: "Osiągnięto limit kont na tym serwerze Marshmail.",
       detail: "limit 5",
     });
   });
