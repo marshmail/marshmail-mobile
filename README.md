@@ -92,8 +92,8 @@ Deviations from parity are listed in [Differences from the Gmail app](#differenc
 version (`dev`, empty, a commit) is treated as the newest, and until `/meta` is known no 0.4.0
 feature is available. Features the server lacks are hidden.
 
-The API schema is generated from the OpenAPI document of marshmail-server commit `ee2d681` (`marshmail.serverRef` in
-`package.json`; the release tag does not exist yet). Full table: [compatibility matrix](https://github.com/marshmail/marshmail/blob/main/docs/compat-matrix.md#marshmail-mobile).
+The API schema is generated from the OpenAPI document of marshmail-server `v0.12.0` (`marshmail.serverRef` in
+`package.json`). Full table: [compatibility matrix](https://github.com/marshmail/marshmail/blob/main/docs/compat-matrix.md#marshmail-mobile).
 
 ## Requirements
 
@@ -146,7 +146,7 @@ sign-in screen, and the app reads everything else from `GET /api/v1/meta`.
 | App identity                                                                                                         | `app.config.js`                                           | name `Marshmail`, package `dev.marshmail.mobile`, scheme `marshmail`                                        |
 | Push notifications on this device (on/off, accounts, device id)                                                      | AsyncStorage via zustand `persist` (`src/state/push.ts`)  | reset on every sign-out; the server is the source of truth (`GET /devices/current`)                         |
 | Push build configuration                                                                                             | environment when the config is resolved (`app.config.js`) | `MARSHMAIL_GOOGLE_SERVICES_JSON`, `MARSHMAIL_EAS_PROJECT_ID`, see [Push notifications](#push-notifications) |
-| Targeted server contract                                                                                             | `package.json` → `marshmail.serverRef`                    | currently the commit `ee2d681`                                                                              |
+| Targeted server contract                                                                                             | `package.json` → `marshmail.serverRef`                    | currently `v0.12.0`                                                                                         |
 
 Environment variables are used only by the tooling: `MARSHMAIL_GOOGLE_SERVICES_JSON` and
 `MARSHMAIL_EAS_PROJECT_ID` when the app config is resolved (`expo start`, `expo prebuild`; see
@@ -734,7 +734,7 @@ Routes mirror marshmail-web's URLs; `<n>` is `Account.position`. API paths are r
 
 `src/api/schema.d.ts` is generated from marshmail-server's `api/openapi.yaml` and committed. The server
 release the app is built against is declared in `package.json`: `"marshmail": {"serverRef": ...}`
-(a git tag, branch or commit; currently the commit `ee2d681`, until the release tag exists).
+(a git tag, branch or commit; currently `v0.12.0`).
 
 ```sh
 npm run gen:api                          # openapi.yaml at marshmail.serverRef from GitHub
@@ -744,7 +744,7 @@ npm run gen:api -- --local [path]        # a local file (default ../marshmail-se
 
 The CI job `api-contract` checks out marshmail-server at `marshmail.serverRef`, regenerates the schema and
 fails when it differs from the committed one; it passes once `marshmail/marshmail-server` is public on GitHub with that commit. The committed schema is the
-0.11.0 contract (`../marshmail-server/api/openapi.yaml` at commit `ee2d681`).
+0.11.0 contract (`../marshmail-server/api/openapi.yaml` at `v0.12.0`).
 
 ## Testing
 
