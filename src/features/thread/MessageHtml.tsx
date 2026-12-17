@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 import { useMemo, useState } from "react";
@@ -6,7 +6,10 @@ import { StyleSheet, View } from "react-native";
 import { ActivityIndicator, Button, Text } from "react-native-paper";
 import { WebView, type WebViewMessageEvent } from "react-native-webview";
 import { inlineImagesQuery, messageHtmlQuery } from "../../api/queries/messageHtml";
-import type { Message } from "../../api/types";
+import { keys } from "../../api/keys";
+import { usePatchSettings, useSettings } from "../../api/queries/settings";
+import type { Message, Settings } from "../../api/types";
+import { useServerFeature } from "../../lib/features";
 import { t } from "../../lib/i18n";
 import { hasRemoteImages, MEASURE_SCRIPT, prepareHtml } from "../../lib/messageHtml";
 import { useAppTheme } from "../../lib/theme";
@@ -41,8 +44,16 @@ export function MessageHtml({ message }: { message: Message }) {
   const inline = useQuery(inlineImagesQuery(message.id, html.data, message.attachments ?? []));
   const always = useUi((s) => s.showRemoteImages === "always");
   const [shownHere, setShowImages] = useState(() => imagesShown.has(message.id));
-  // "Pokazuj obrazy zewnętrzne: zawsze" (settings) needs no tap per message.
-  const showImages = always || shownHere;
+  const qc = useQueryClient();
+  const settings = useSettings();
+  const patchSettings = usePatchSettings();
+  const synced = useServerFeature("settings");
+  // The server-side allowlist (Settings.trustedImageSenders, shared with the web app); an older
+  // server has no such field.
+  const sender = (message.from?.email ?? "").trim().toLowerCase();
+  const trusted = sender !== "" && (settings?.trustedImageSenders ?? []).includes(sender);
+  // "Pokazuj obrazy zewnętrzne: zawsze" (settings) and a trusted sender need no tap per message.
+  const showImages = always || trusted || shownHere;
   const [height, setHeight] = useState(MIN_HEIGHT);
 
   const remote = useMemo(() => (html.data ? hasRemoteImages(html.data) : false), [html.data]);
@@ -114,6 +125,16 @@ export function MessageHtml({ message }: { message: Message }) {
             onPress={() => {
               imagesShown.add(message.id);
               setShowImages(true);
+              // Like the web app: showing images also trusts the sender for future mail. The
+              // cache is read first so an earlier optimistic add is not lost.
+              if (synced && sender !== "" && !trusted) {
+                const list =
+                  qc.getQueryData<Settings>(keys.settings)?.trustedImageSenders ??
+                  settings?.trustedImageSenders ??
+                  [];
+                if (!list.includes(sender))
+                  patchSettings.mutate({ trustedImageSenders: [...list, sender] });
+              }
             }}
           >
             {t.showImages}

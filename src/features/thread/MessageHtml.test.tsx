@@ -5,9 +5,9 @@ import { http, HttpResponse } from "msw";
 import { queryClient } from "../../api/cache";
 import { useAuth } from "../../state/auth";
 import { defaultUi, useUi } from "../../state/ui";
-import { attachment, message } from "../../test/fixtures";
+import { attachment, message, sessionBody } from "../../test/fixtures";
 import { renderScreen } from "../../test/render";
-import { API, SERVER_URL, server, setupMsw } from "../../test/server";
+import { API, SERVER_URL, serveMeta, server, setupMsw } from "../../test/server";
 import { MessageHtml, onLinkRequest } from "./MessageHtml";
 
 jest.mock("expo-web-browser", () => ({ openBrowserAsync: jest.fn(async () => ({})) }));
@@ -19,6 +19,7 @@ beforeEach(() => {
   queryClient.clear();
   useAuth.setState({ status: "signedIn", serverUrl: SERVER_URL, token: "tok_1" });
   useUi.setState({ ...defaultUi });
+  server.use(http.get(`${API}/session`, () => HttpResponse.json(sessionBody)));
 });
 
 const html = (body: string) =>
@@ -110,6 +111,85 @@ describe("MessageHtml", () => {
     server.use(html("<p>jest</p>"));
     await fireEvent.press(screen.getByText("Spróbuj ponownie"));
     await screen.findByTestId("message-html-m_1");
+  });
+});
+
+describe("MessageHtml trusted senders", () => {
+  let patches: unknown[];
+  // imagesShown (module state) remembers a revealed message, so each test uses its own id.
+  const serveSettings = (trustedImageSenders: string[], id: string) => {
+    patches = [];
+    let current = { ...sessionBody.settings, trustedImageSenders };
+    serveMeta("0.4.0");
+    server.use(
+      http.get(`${API}/session`, () => HttpResponse.json({ ...sessionBody, settings: current })),
+      http.get(`${API}/messages/${id}/html`, () =>
+        HttpResponse.text('<img src="https://example.com/a.png">', {
+          headers: { "Content-Type": "text/html" },
+        }),
+      ),
+      http.get(`${API}/settings`, () => HttpResponse.json(current)),
+      http.patch(`${API}/settings`, async ({ request }) => {
+        const body = (await request.json()) as { trustedImageSenders: string[] };
+        patches.push(body);
+        current = { ...current, ...body };
+        return HttpResponse.json(current);
+      }),
+    );
+  };
+
+  it("shows images at once for a sender on the allowlist", async () => {
+    serveSettings(["jan@example.com"], "m_t1");
+    await renderScreen(<MessageHtml message={message({ id: "m_t1" })} />);
+    await screen.findByTestId("message-html-m_t1");
+
+    await waitFor(() => expect(doc("m_t1")).toContain("img-src data: blob: https: http:"));
+    expect(screen.queryByText("Pokaż obrazy")).toBeNull();
+  });
+
+  it("matches the sender case-insensitively", async () => {
+    serveSettings(["jan@example.com"], "m_t2");
+    const m = message({ id: "m_t2", from: { email: " Jan@Example.COM ", name: "Jan" } });
+    await renderScreen(<MessageHtml message={m} />);
+    await screen.findByTestId("message-html-m_t2");
+
+    await waitFor(() => expect(doc("m_t2")).toContain("img-src data: blob: https: http:"));
+  });
+
+  it("keeps images blocked for a sender that is not on the list", async () => {
+    serveSettings(["inny@example.com"], "m_t3");
+    await renderScreen(<MessageHtml message={message({ id: "m_t3" })} />);
+    await screen.findByTestId("message-html-m_t3");
+
+    expect(doc("m_t3")).toContain("img-src data: blob:;");
+    expect(screen.getByText("Pokaż obrazy")).toBeOnTheScreen();
+  });
+
+  it("adds the sender, lowercased, to the server list on 'Pokaż obrazy'", async () => {
+    serveSettings(["inny@example.com"], "m_t4");
+    const m = message({ id: "m_t4", from: { email: "Jan@Example.com", name: "Jan" } });
+    await renderScreen(<MessageHtml message={m} />);
+    await screen.findByTestId("message-html-m_t4");
+    await waitFor(() => expect(queryClient.getQueryData(["settings"])).toBeDefined());
+
+    await fireEvent.press(screen.getByText("Pokaż obrazy"));
+
+    expect(doc("m_t4")).toContain("img-src data: blob: https: http:");
+    await waitFor(() =>
+      expect(patches).toEqual([{ trustedImageSenders: ["inny@example.com", "jan@example.com"] }]),
+    );
+  });
+
+  it("does not patch a message without a sender address", async () => {
+    serveSettings([], "m_t5");
+    const m = message({ id: "m_t5", from: { email: "", name: "" } });
+    await renderScreen(<MessageHtml message={m} />);
+    await screen.findByTestId("message-html-m_t5");
+
+    await fireEvent.press(screen.getByText("Pokaż obrazy"));
+
+    expect(doc("m_t5")).toContain("img-src data: blob: https: http:");
+    expect(patches).toEqual([]);
   });
 });
 

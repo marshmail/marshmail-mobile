@@ -458,7 +458,7 @@ name>}` ([ADR 0007](https://github.com/marshmail/marshmail/blob/main/docs/adr/00
   retried after `Retry-After` up to 6 times, with a loading and then a retry state).
 - `prepareHtml` (`src/lib/messageHtml.ts`) wraps the content in a document with its own CSP
   (`default-src 'none'`; images only `data:`/`blob:` until the user chooses to show images, which
-  adds `https:`/`http:` for that message; the "always show images" preference skips the question)
+  adds `https:`/`http:` for that message; the "always show images" preference and the server-side allowlist `settings.trustedImageSenders` skip the question, and "Show images" adds the sender to that list, as on the web)
   and a device-width viewport (wide mail scrolls sideways inside the card). The server's CSP header
   does not apply because the HTML is loaded as a string. Scripts are removed by the server and
   again by `prepareHtml`.
