@@ -9,7 +9,7 @@ import { setLocale, t } from "../../lib/i18n";
 import { restoreAuth, useAuth } from "../../state/auth";
 import { useUi } from "../../state/ui";
 import { MAIL_CATEGORY, MAIL_CHANNEL, MARK_READ_ACTION, REPLY_ACTION } from "./config";
-import { parseMailPush, type MailPush } from "./route";
+import { isClearPush, parseMailPush, type MailPush } from "./route";
 
 /**
  * How long the app waits for its server before it shows the generic notification instead. The
@@ -222,13 +222,13 @@ export async function presentMailPush(push: MailPush, timeoutMs = FETCH_TIMEOUT_
  * The payload of the background notification task (Android: the FCM message as
  * RemoteMessageSerializer gives it). Only a data message is ours to present: a titled push (a
  * server before 0.11.0) is shown by the system, and in the foreground nothing is shown at all.
+ * A "clear" message (route.ts isClearPush) removes the notifications instead, in any app state.
  * A press on a notification button reaches the same task; background.ts hands it to actions.ts.
  */
 export async function handleRemotePush(payload: unknown): Promise<void> {
   if (typeof payload !== "object" || payload === null || "actionIdentifier" in payload) return;
   const { notification, data } = payload as { notification?: unknown; data?: unknown };
   if (notification) return;
-  if (AppState.currentState === "active") return;
   const raw = (data as { dataString?: unknown } | null | undefined)?.dataString;
   if (typeof raw !== "string") return;
   let parsed: unknown;
@@ -237,6 +237,13 @@ export async function handleRemotePush(payload: unknown): Promise<void> {
   } catch {
     return;
   }
+  if (isClearPush(parsed)) {
+    // The user looked at their mail elsewhere: no network, no sign-in needed, also in the
+    // foreground (a notification from before the app came up may still be showing).
+    await Notifications.dismissAllNotificationsAsync().catch(() => undefined);
+    return;
+  }
+  if (AppState.currentState === "active") return;
   const push = parseMailPush(parsed);
   if (push) await presentMailPush(push);
 }

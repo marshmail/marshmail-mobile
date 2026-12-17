@@ -28,6 +28,17 @@ const second = { ...account, id: "acc_2", email: "praca@example.com", position: 
 let registered: { pushToken: string; accountIds?: string[] | null }[];
 let deleted: string[];
 
+/** Runs `body` with AppState.currentState as given (a jest mock; a string on a device). */
+async function inAppState(state: string, body: () => Promise<void>) {
+  const before = Object.getOwnPropertyDescriptor(AppState, "currentState");
+  Object.defineProperty(AppState, "currentState", { value: state, configurable: true });
+  try {
+    await body();
+  } finally {
+    if (before) Object.defineProperty(AppState, "currentState", before);
+  }
+}
+
 /** Time for token events and any registrations they would cause. */
 const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 200)));
 
@@ -262,17 +273,6 @@ describe("the buttons of a notification", () => {
   let drafts: unknown[];
   let modified: unknown[];
 
-  /** Runs `body` with AppState.currentState as given (a jest mock; a string on a device). */
-  async function inAppState(state: string, body: () => Promise<void>) {
-    const before = Object.getOwnPropertyDescriptor(AppState, "currentState");
-    Object.defineProperty(AppState, "currentState", { value: state, configurable: true });
-    try {
-      await body();
-    } finally {
-      if (before) Object.defineProperty(AppState, "currentState", before);
-    }
-  }
-
   beforeEach(() => {
     resetClaimsForTests();
     drafts = [];
@@ -370,5 +370,62 @@ describe("the buttons of a notification", () => {
     expect(notifications().__calls).not.toContain("dismiss:mail-m_1");
     expect(app.getPathname()).toBe("/settings");
     expect(notifications().__state.lastResponse).toBeNull();
+  });
+});
+
+describe("clearing on foreground", () => {
+  const appState = AppState as unknown as { addEventListener: jest.Mock };
+  let seen: number;
+  const dismissals = () => notifications().__calls.filter((c) => c === "dismissAll").length;
+  /** Moves the app to another AppState, as React Native reports it. */
+  const moveTo = (state: string) =>
+    act(async () => {
+      for (const [, listener] of appState.addEventListener.mock.calls) listener(state);
+    });
+
+  beforeEach(() => {
+    seen = 0;
+    appState.addEventListener.mockClear();
+    server.use(
+      http.post(`${API}/devices/seen`, () => {
+        seen++;
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+  });
+
+  it("removes the notifications and tells the server at start-up and on every return", async () => {
+    await inAppState("active", async () => {
+      await renderApp("/settings");
+      await screen.findByTestId("settings-general");
+      await waitFor(() => expect(seen).toBe(1));
+      expect(dismissals()).toBe(1);
+
+      await moveTo("background");
+      expect(seen).toBe(1);
+      await moveTo("active");
+      await waitFor(() => expect(seen).toBe(2));
+      expect(dismissals()).toBe(2);
+    });
+  });
+
+  it("leaves the server alone when signed out", async () => {
+    await inAppState("active", async () => {
+      resetAuth();
+      secureStore().clear();
+      await renderApp("/login");
+      await moveTo("active");
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    });
+    expect(seen).toBe(0);
+  });
+
+  it("is not an error when the server fails", async () => {
+    server.use(http.post(`${API}/devices/seen`, () => HttpResponse.json({}, { status: 500 })));
+    await inAppState("active", async () => {
+      await renderApp("/settings");
+      await screen.findByTestId("settings-general");
+      await waitFor(() => expect(dismissals()).toBe(1));
+    });
   });
 });

@@ -333,6 +333,30 @@ describe("the background task", () => {
     expect(presented()).toEqual([]);
   });
 
+  it("a clear message removes the notifications, also in the foreground and signed out", async () => {
+    const dismissed = () => notifications().__calls.filter((c) => c === "dismissAll").length;
+    resetAuth();
+    await run(fcm({ v: 1, type: "clear" }));
+    expect(dismissed()).toBe(1);
+
+    const before = Object.getOwnPropertyDescriptor(AppState, "currentState");
+    Object.defineProperty(AppState, "currentState", { value: "active", configurable: true });
+    try {
+      await run(fcm({ v: 1, type: "clear" }));
+    } finally {
+      if (before) Object.defineProperty(AppState, "currentState", before);
+    }
+    expect(dismissed()).toBe(2);
+    expect(presented()).toEqual([]);
+  });
+
+  it("ignores a clear of another version or type and a titled one", async () => {
+    await run(fcm({ v: 2, type: "clear" }));
+    await run(fcm({ v: 1, type: "clean" }));
+    await run(fcm({ v: 1, type: "clear" }, { title: "x" }));
+    expect(notifications().__calls).not.toContain("dismissAll");
+  });
+
   it("ignores taps, other payloads and broken data", async () => {
     serve([summary()]);
     await run({ actionIdentifier: "expo.modules.notifications.actions.DEFAULT", notification: {} });

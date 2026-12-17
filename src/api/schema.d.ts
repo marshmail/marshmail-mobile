@@ -361,7 +361,7 @@ export interface paths {
         put?: never;
         /**
          * Register the push device of this session
-         * @description Bearer sessions only (403 bearer_session_required for the cookie session). A session has one device: registering again updates it (another token replaces it). The same token registered by another session moves to this one. Signing out (DELETE /session) or the expiry of the session removes the device. 403 push_disabled when the instance has push switched off (GET /meta push.providers is empty); 422 invalid_account when accountIds names an account the user does not have. Notifications carry no message content: data `{v: 1, type: "mail", accountId, threadId, count, messageIds}` (messageIds, newest first, only for bursts of at most 5 messages) with a generic title, or for dataOnly devices without a title or channel (Android channel `mail` for the titled form).
+         * @description Bearer sessions only (403 bearer_session_required for the cookie session). A session has one device: registering again updates it (another token replaces it). The same token registered by another session moves to this one. Signing out (DELETE /session) or the expiry of the session removes the device. 403 push_disabled when the instance has push switched off (GET /meta push.providers is empty); 422 invalid_account when accountIds names an account the user does not have. Notifications carry no message content: data `{v: 1, type: "mail", accountId, threadId, count, messageIds}` (messageIds, newest first, only for bursts of at most 5 messages) with a generic title, or for dataOnly devices without a title or channel (Android channel `mail` for the titled form). A dataOnly device also gets `{v: 1, type: "clear"}` (no title) after POST /devices/seen: it removes its notifications.
          */
         post: operations["registerDevice"];
         delete?: never;
@@ -384,6 +384,26 @@ export interface paths {
         get: operations["getCurrentDevice"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/devices/seen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tell the user's other devices to remove their notifications
+         * @description Call when the user is looking at their mail on this client (web or app), also right after opening it from a notification. Any session may call it (cookie with CSRF, or bearer); no body. The user's other devices that registered with dataOnly and were sent new mail since the last call get a data push `{v: 1, type: "clear"}` (no title), which the app answers by removing its notifications and so the launcher badge. The device of this session, if any, clears its notifications itself and is not sent to; devices without dataOnly are not touched (the system shows their notifications). Always 204, also when nothing was sent and when push is switched off, so clients need not check GET /meta push.providers. Cheap: one UPDATE and at most one queued job.
+         */
+        post: operations["markDevicesSeen"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4058,6 +4078,51 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    markDevicesSeen: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

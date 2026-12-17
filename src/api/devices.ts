@@ -16,3 +16,11 @@ export function getCurrentDevice(signal?: AbortSignal): Promise<Device> {
 export async function deleteDevice(id: string): Promise<void> {
   await call(api().DELETE("/devices/{id}", { params: { path: { id } } }));
 }
+
+/**
+ * POST /devices/seen: the user is looking at their mail on this client, so the server tells
+ * their other devices to remove their notifications. Always 204 when signed in.
+ */
+export async function markDevicesSeen(): Promise<void> {
+  await call(api().POST("/devices/seen"));
+}

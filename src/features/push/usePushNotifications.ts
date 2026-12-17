@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "expo-router";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { queryClient } from "../../api/cache";
+import { markDevicesSeen } from "../../api/devices";
 import { metaQuery } from "../../api/queries/meta";
 import { sessionQuery } from "../../api/queries/session";
 import { useAuth } from "../../state/auth";
@@ -71,6 +72,28 @@ async function openNotification(
 }
 
 /**
+ * Looking at the mail here removes the phone's notifications (and so the launcher badge, which
+ * on Android is their count) and tells the server (POST /devices/seen), which has the user's
+ * other devices remove theirs. Runs when the app is active at mount (cold start, also from a
+ * tap) and at every change to "active". Not tied to push being usable: notifications may be
+ * showing after push was switched off. Nothing here is worth an error.
+ */
+function useClearOnForeground(signedIn: boolean): void {
+  useEffect(() => {
+    if (!signedIn) return;
+    const seen = () => {
+      Notifications.dismissAllNotificationsAsync().catch(() => undefined);
+      markDevicesSeen().catch(() => undefined);
+    };
+    if (AppState.currentState === "active") seen();
+    const subscription = AppState.addEventListener("change", (next) => {
+      if (next === "active") seen();
+    });
+    return () => subscription.remove();
+  }, [signedIn]);
+}
+
+/**
  * Push while signed in (mounted by the (app) layout): with push switched on here and usable, the
  * device is registered again at start-up and after sign-in (POST /devices is idempotent and
  * restores a device the server removed) and again whenever the push token rotates. Taps on a
@@ -86,6 +109,7 @@ export function usePushNotifications(): void {
   );
   const unavailable = usePushUnavailable();
   const usable = status === "signedIn" && hydrated && unavailable === null;
+  useClearOnForeground(status === "signedIn");
   const router = useRouter();
   const pathname = usePathname();
   // A tap is opened once the start screen has redirected: "/" redirects to the Inbox of the

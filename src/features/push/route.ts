@@ -66,3 +66,13 @@ export function mailPushHref(
     ? `${inbox}/${encodeURIComponent(push.threadId)}`
     : inbox;
 }
+
+/**
+ * Whether a push's data is `{v: 1, type: "clear"}`: the user looked at their mail on another
+ * client (POST /devices/seen), so this device removes its notifications.
+ */
+export function isClearPush(data: unknown): boolean {
+  if (typeof data !== "object" || data === null) return false;
+  const d = data as Record<string, unknown>;
+  return d.v === 1 && d.type === "clear";
+}

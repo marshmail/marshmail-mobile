@@ -1,4 +1,4 @@
-import { mailPushHref, notifiedMessageId, parseMailPush } from "./route";
+import { isClearPush, mailPushHref, notifiedMessageId, parseMailPush } from "./route";
 
 const accounts = [
   { id: "acc_1", position: 0 },
@@ -65,5 +65,15 @@ describe("mailPushHref", () => {
 
   it("opens nothing for an account the user no longer has", () => {
     expect(mailPushHref({ accountId: "acc_7", threadId: "t_1", count: 1 }, accounts)).toBeNull();
+  });
+});
+
+describe("isClearPush", () => {
+  it("accepts only version 1 of the clear type", () => {
+    expect(isClearPush({ v: 1, type: "clear" })).toBe(true);
+    expect(isClearPush({ v: 2, type: "clear" })).toBe(false);
+    expect(isClearPush({ v: 1, type: "mail", accountId: "acc_1" })).toBe(false);
+    expect(isClearPush(null)).toBe(false);
+    expect(isClearPush("clear")).toBe(false);
   });
 });
